@@ -39,7 +39,7 @@ To turn it off without uninstalling, use the console with the quest's FormID, no
 - **Range:** NPCs and creatures become fragile once they're within 200 m of you. The mod checks every 2 seconds and picks the 40 closest, so one that walks into range is picked up within about 2 seconds. (0.1.6's cloak spell missed NPCs near the player, and 0.1.7's search found no one at all. 0.1.9 lets the game pick them the way vanilla quests do.)
 - **Explosions:** an explosion that breaks a target's head also counts.
 - **Creatures and robots:** the mod is aimed at human NPCs. It only affects actors whose head condition the game tracks, so some creatures or robots may not be affected.
-- **Surrender:** an enemy who stops being hostile (by surrendering, for example) gets a normal head back the next time you hit them.
+- **Surrender:** once an enemy has been hostile to you, it stays a target while it's near you, so a head-breaking hit still takes it out after it surrenders.
 
 ## Troubleshooting
 

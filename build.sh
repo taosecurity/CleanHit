@@ -45,11 +45,15 @@ if [ -n "${SPRIGGIT_CLI:-}" ]; then
   echo "== Spriggit YAML (yaml/)"
   GAME="${STARFIELD_DIR:-C:/Program Files (x86)/Steam/steamapps/common/Starfield}"
   [ -f "$SPRIGGIT_CLI" ] || { echo "build.sh: SPRIGGIT_CLI not found: $SPRIGGIT_CLI" >&2; exit 1; }
-  # Replace yaml/ only when it is an earlier Spriggit output.
-  if [ -d yaml ] && [ -n "$(ls -A yaml)" ]; then
-    [ -f yaml/spriggit-meta.json ] || { echo "build.sh: refusing to replace yaml/: it is not a Spriggit folder" >&2; exit 1; }
-    rm -rf yaml
+  # Replace yaml/ only when it is an earlier Spriggit output, and only after the new copy is written.
+  if [ -d yaml ] && [ -n "$(ls -A yaml)" ] && [ ! -f yaml/spriggit-meta.json ]; then
+    echo "build.sh: refusing to replace yaml/: it is not a Spriggit folder" >&2; exit 1
   fi
-  "$SPRIGGIT_CLI" serialize -i "dist/$P.esm" -o yaml -g Starfield -p Spriggit.Yaml.Starfield \
+  rm -rf .build/yaml-new
+  "$SPRIGGIT_CLI" serialize -i "dist/$P.esm" -o .build/yaml-new -g Starfield -p Spriggit.Yaml.Starfield \
     -v "${SPRIGGIT_VERSION:-0.41.0}" -d "$GAME/Data"
+  [ -f .build/yaml-new/spriggit-meta.json ] || { echo "build.sh: Spriggit wrote no YAML; yaml/ is unchanged" >&2; exit 1; }
+  rm -rf yaml
+  mv .build/yaml-new yaml
+  echo "Wrote yaml/ with Spriggit.Yaml.Starfield ${SPRIGGIT_VERSION:-0.41.0}"
 fi

@@ -40,5 +40,5 @@ release/
 # Probe projects
 /.probe/
 
-# Creations upload set (build.sh -Xbox)
+# Creations upload set (sf-mod-build writes it when sfmod.json has "xbox": true)
 creations-out/
