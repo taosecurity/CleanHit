@@ -19,6 +19,6 @@
 
 7. **Exit codes.** `build.sh` exits 0 when the build (and the zip check, when sf-mod-check is found) passes, and non-zero at the first step that fails, with the reason on stderr or in the log.
 
-8. **Changing the mod.** Change the scripts or the builder, bump `version` in `sfmod.json` and `ModVersion` in `Scripts/Source/CleanHit/QuestScript.psc`, add a `CHANGELOG.md` section, and rebuild. New records go after the existing ones so earlier FormIDs don't move. The plugin must keep editing no vanilla records. Never compile the scripts with `-release`: it strips the `Debug.Trace` log lines.
+8. **Changing the mod.** Change the scripts or the builder, bump `version` in `sfmod.json` and `ModVersion` in `Scripts/Source/CleanHit/QuestScript.psc`, update the version text in `README.md` and `FEATURES-CleanHit.md` (both ship in the zip), add a `CHANGELOG.md` section, and rebuild. New records go after the existing ones so earlier FormIDs don't move. The plugin must keep editing no vanilla records. Never compile the scripts with `-release`: it strips the `Debug.Trace` log lines.
 
 9. **Limits.** The build reads the game's files and writes inside this folder (`dist/`, `creations-out/`, `.build/`, `Builder/bin` and `Builder/obj`, and `yaml/` when `SPRIGGIT_CLI` is set). Outside it, `dotnet` and Spriggit download their packages from nuget.org into the usual NuGet and Spriggit caches. It uploads nothing. Don't commit built files (`.esm`, `.ba2`, `.pex`, zips) or any game files.

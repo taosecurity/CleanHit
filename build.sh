@@ -10,7 +10,8 @@
 #
 # Settings (environment variables, all optional):
 #   SF_MOD_BUILD   path of sf-mod-build.exe (default: sf-mod-build on PATH)
-#   SF_MOD_CHECK   path of sf-mod-check.exe, for the zip check and BuildKit's gap check (default: sf-mod-check on PATH)
+#   SF_MOD_CHECK   full path of sf-mod-check.exe, for the zip check and BuildKit's gap check (default: sf-mod-build
+#                  looks for sf-mod-check on PATH itself)
 #   STARFIELD_DIR  the game folder, the one that holds Starfield.exe and Data (default: sf-mod-build finds the Steam copy)
 #   SPRIGGIT_CLI   path of Spriggit.CLI.exe; when set, yaml/ is regenerated from the new plugin (see the README)
 #   SPRIGGIT_VERSION  the Spriggit.Yaml.Starfield package for that step (default 0.41.0; the committed yaml/ was
@@ -31,13 +32,11 @@ command -v "$SMB" >/dev/null 2>&1 || {
 
 args=(build --log .build/sf-mod-build.log)
 [ -z "${STARFIELD_DIR:-}" ] || args+=(--game "$STARFIELD_DIR")
-SFMC="${SF_MOD_CHECK:-}"
-[ -z "$SFMC" ] || command -v "$SFMC" >/dev/null 2>&1 || { echo "build.sh: SF_MOD_CHECK not found: $SFMC" >&2; exit 1; }
-[ -n "$SFMC" ] || SFMC="$(command -v sf-mod-check 2>/dev/null || true)"
-if [ -n "$SFMC" ]; then
-  args+=(--checker "$SFMC")
-else
-  echo "build.sh: sf-mod-check isn't on PATH; sf-mod-build checks the zip only if it finds a checker itself (https://github.com/taosecurity/sf-mod-check/releases)."
+# Without SF_MOD_CHECK, sf-mod-build looks for sf-mod-check on PATH by itself.
+if [ -n "${SF_MOD_CHECK:-}" ]; then
+  case "$SF_MOD_CHECK" in *.exe|*.EXE) ;; *) echo "build.sh: SF_MOD_CHECK must be the full path of sf-mod-check.exe, ending in .exe: $SF_MOD_CHECK" >&2; exit 1 ;; esac
+  [ -f "$SF_MOD_CHECK" ] || { echo "build.sh: SF_MOD_CHECK not found: $SF_MOD_CHECK (give the full path of sf-mod-check.exe)" >&2; exit 1; }
+  args+=(--checker "$SF_MOD_CHECK")
 fi
 
 mkdir -p .build
