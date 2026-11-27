@@ -29,7 +29,7 @@ A shot to the head that breaks a hostile NPC's head takes them out. "What counts
 ### Limits
 
 - **Range:** NPCs and creatures become targets once they're within 200 m of you. Every 2 seconds the mod looks at the 40 closest and adds any that aren't targets yet, and a target stays one until it's about 300 m away, unloads or dies.
-- **Creatures and robots:** the mod is aimed at human NPCs. It only affects actors whose head condition the game tracks, so some creatures and robots may not be affected.
+- **Creatures and robots:** the mod is aimed at human NPCs. Robots are never affected, because their races don't carry the human or creature keyword the mod looks for. It only affects actors whose head condition the game tracks, so some creatures may not be affected either.
 - **Staying hostile:** a target the mod has marked hostile stays marked while it's near you, even if it surrenders or turns friendly again (after you pay a bounty, for example), so the rule in What counts still applies to it.
 
 ### Install

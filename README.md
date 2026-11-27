@@ -34,7 +34,7 @@ To turn it off without uninstalling, use the console with the quest's FormID, no
 ## Limits
 
 - **Range:** NPCs and creatures become fragile once they're within 200 m of you. Every 2 seconds the mod looks at the 40 closest and adds any that aren't targets yet, so one that walks into range is usually picked up within about 2 seconds. A target stays fragile until it's about 300 m away, unloads or dies. (0.1.6's cloak spell missed NPCs near the player, and 0.1.7's search found no one at all. 0.1.9 lets the game pick them the way vanilla quests do.)
-- **Creatures and robots:** the mod is aimed at human NPCs. It only affects actors whose head condition the game tracks, so some creatures or robots may not be affected.
+- **Creatures and robots:** the mod is aimed at human NPCs. Robots are never affected, because their races don't carry the human or creature keyword the mod looks for. It only affects actors whose head condition the game tracks, so some creatures may not be affected either.
 - **Staying hostile:** a target the mod has marked hostile stays marked while it's near you, even if it surrenders or turns friendly again (after you pay a bounty, for example), so the rule in What counts still applies to it.
 
 ## Troubleshooting

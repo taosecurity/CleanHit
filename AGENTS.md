@@ -11,7 +11,7 @@
 
 3. **Prerequisites.** The build needs Windows, Starfield on Steam with the Starfield Creation Kit installed (it provides `Tools\Papyrus Compiler\PapyrusCompiler.exe`, `Tools\Archive2\Archive2.exe` and the game's script sources), the .NET 9 SDK, sf-mod-build 0.5.1 or later (https://github.com/taosecurity/sf-mod-build/releases) on PATH, and Git Bash. sf-mod-check (https://github.com/taosecurity/sf-mod-check/releases) on PATH is optional.
 
-4. **Prove the tools are there.** `sf-mod-build --help` prints its usage. `dotnet --version` prints 9.0 or later.
+4. **Prove the tools are there.** `sf-mod-build --help` prints its usage. `dotnet --list-sdks` lists a 9.0.x SDK (the builder targets .NET 9, so a newer SDK alone isn't enough).
 
 5. **Build.** In Git Bash in the repo folder: `./build.sh`. It writes `dist/CleanHit.esm`, `dist/CleanHit - Main.ba2`, `dist/CleanHit-<version>.zip` and the Xbox archive in `creations-out/`. The log is `.build/sf-mod-build.log`.
 
