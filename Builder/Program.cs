@@ -311,7 +311,7 @@ quest.Aliases = new()
 };
 
 // ---- scripts ---------------------------------------------------------------------------------------
-// Every property in the .psc must be mapped here, and the mapped record type is checked.
+// Every property in the .psc must be mapped here (the names are checked, not the record types).
 ScriptEntry Script(string name, string file, Dictionary<string, (FormKey Key, short Alias)> props)
 {
     var src = File.ReadAllText(Path.Combine(scriptDir, file));
@@ -338,7 +338,7 @@ var targetsScript = Script("CleanHit:TargetsScript", @"CleanHit\TargetsScript.ps
     ["CleanHit_FinderQuest"] = (finder.FormKey, NoAlias),
     ["CleanHit_Found"] = (finder.FormKey, 1),
 });
-// Properties with a default in the script (KillSpellWait, HeadRecheckWait, ScanRadius, ScanInterval) are left out of the
+// Properties with a default in the script (KillSpellWait, HeadRecheckWait, ScanRadius, ScanInterval, ModVersion) are left out of the
 // regex, because they have "= value" before Auto.
 quest.VirtualMachineAdapter = new QuestAdapter
 {

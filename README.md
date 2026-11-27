@@ -6,12 +6,12 @@ This is version 1.0.1, made for Starfield 1.16.244. It doesn't need SFSE.
 
 ## What it does
 
-- **Who it affects:** it affects non-essential NPCs within the mod's range of you that were already hostile to you before your shot. Characters the game marks essential (companions and key story NPCs, for example) are never affected.
-- **Friendly NPCs:** the shot that starts a fight never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. Once they're hostile, the next head-breaking hit does. If that first shot already broke their head, your next hit anywhere on them can count.
-- **What counts:** a hit from you that breaks the target's head counts. Their head is made very fragile, so one solid head hit is usually enough.
+- **Who it affects:** it affects non-essential NPCs within the mod's range of you that were already fighting you before your shot. Characters the game marks essential (companions and key story NPCs, for example) are never affected.
+- **Friendly NPCs:** the shot that starts a fight never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. Once they're fighting you, your next hit can count (see What counts).
+- **What counts:** a hit from you on a hostile target whose head is broken counts, wherever it lands. Heads are made very fragile, so usually your own head hit is what breaks it. If something else broke it first (the shot that started the fight, a companion or an explosion), your next hit anywhere on the target counts.
 - **EM weapons** stay non-lethal. An EM hit to the head never takes anyone out.
 - **XP and credit:** the elimination is done with damage from you, so the game treats it as your kill. You get the usual kill XP, and quest objectives, bounties and kill counts that track kills see it as yours.
-- **Only your shots count.** Enemies and companions don't get one-hit headshots, and nothing changes for headshots against you.
+- **Only your hits take targets out.** A companion's or an enemy's hit can break a target's head, but the takedown waits for your next hit. Enemies and companions don't get one-hit headshots, and nothing changes for headshots against you.
 
 ## What it doesn't do
 
@@ -86,11 +86,11 @@ What's in the source:
 
 What you need:
 
-- Windows, and Starfield on Steam with the **Starfield Creation Kit** installed (Steam Library > Tools). The Creation Kit installs the Papyrus compiler, Archive2 and the game's script sources that the build uses.
-- The **.NET 9 SDK**.
-- [sf-mod-build](https://github.com/taosecurity/sf-mod-build/releases) 0.5.1 or later, on PATH.
-- Optional: [sf-mod-check](https://github.com/taosecurity/sf-mod-check/releases) on PATH, which checks the zip and runs BuildKit's gap check.
-- Git Bash, to run `build.sh`.
+- You need Windows, and Starfield on Steam with the **Starfield Creation Kit** installed (Steam Library > Tools). The Creation Kit installs the Papyrus compiler, Archive2 and the game's script sources that the build uses.
+- You need the **.NET 9 SDK**.
+- You need [sf-mod-build](https://github.com/taosecurity/sf-mod-build/releases) 0.5.1 or later on PATH.
+- [sf-mod-check](https://github.com/taosecurity/sf-mod-check/releases) on PATH is optional. It checks the zip and runs BuildKit's gap check.
+- You need Git Bash to run `build.sh`.
 
 To build, run this in Git Bash in the repo's folder:
 
@@ -100,7 +100,7 @@ To build, run this in Git Bash in the repo's folder:
 
 sf-mod-build compiles the scripts with the Creation Kit's Papyrus compiler, without `-release`, so the `Debug.Trace` log lines stay in. It then runs the builder, packs `CleanHit - Main.ba2` (and the Xbox archive in `creations-out/`) and writes `dist/CleanHit-1.0.1.zip`. The environment variables `SF_MOD_BUILD`, `SF_MOD_CHECK` and `STARFIELD_DIR` (listed at the top of `build.sh`) point it at other copies of the tools or the game. The version lives in `sfmod.json`.
 
-The plugin you build has the same records as the released one. The compiled scripts won't match the released `.pex` files byte for byte, because the compiler writes the build time and machine into them, so the BA2 differs too.
+Built against the Starfield.esm of Starfield 1.16.244, the plugin comes out byte for byte the same as the released one (a later game update can change the vanilla records the builder copies). The compiled scripts won't match the released `.pex` files byte for byte, because the compiler writes the build time and machine into them, so the BA2 differs too.
 
 The YAML in `yaml/` was made with a fork of Spriggit, package `Spriggit.Yaml.Starfield` 0.41.1-taosecurity.4, which pins Mutagen 0.54.4 and keeps every NPC tint layer. That fork isn't published as a package. Official Spriggit 0.41.0 reads the same records, but it writes some magic effect fields under older names (`UnknownInt2` instead of `CastingSoundLevel`, for example). To regenerate the YAML, set `SPRIGGIT_CLI` to the path of `Spriggit.CLI.exe` and `build.sh` regenerates `yaml/` with `Spriggit.Yaml.Starfield` 0.41.0 (or the version in `SPRIGGIT_VERSION`). Spriggit needs the game's `Data` folder: if Starfield isn't in the default Steam folder, set `STARFIELD_DIR` too.
 

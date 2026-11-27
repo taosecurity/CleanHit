@@ -36,7 +36,7 @@ SFMC="${SF_MOD_CHECK:-}"
 if [ -n "$SFMC" ]; then
   args+=(--checker "$SFMC")
 else
-  echo "build.sh: sf-mod-check not found, so the zip isn't checked (https://github.com/taosecurity/sf-mod-check/releases)."
+  echo "build.sh: sf-mod-check isn't on PATH; sf-mod-build checks the zip only if it finds a checker itself (https://github.com/taosecurity/sf-mod-check/releases)."
 fi
 
 mkdir -p .build

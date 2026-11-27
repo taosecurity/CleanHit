@@ -15,12 +15,12 @@ A shot to the head that breaks a hostile NPC's head takes them out. That's the w
 
 ### What it does
 
-- **Who it affects:** it affects non-essential NPCs near you that were already hostile to you before your shot. Characters the game marks essential, such as companions and key story NPCs, are never affected.
-- **Friendly NPCs:** the shot that starts a fight never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. Once they're hostile, the next head-breaking hit does. If that first shot already broke their head, your next hit anywhere on them can count.
-- **What counts:** a hit from you that breaks the target's head counts. Heads are made very fragile, so one solid head hit is usually enough.
+- **Who it affects:** it affects non-essential NPCs near you that were already fighting you before your shot. Characters the game marks essential, such as companions and key story NPCs, are never affected.
+- **Friendly NPCs:** the shot that starts a fight never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. Once they're fighting you, your next hit can count (see What counts).
+- **What counts:** a hit from you on a hostile target whose head is broken counts, wherever it lands. Heads are made very fragile, so usually your own head hit is what breaks it. If something else broke it first (the shot that started the fight, a companion or an explosion), your next hit anywhere on the target counts.
 - **EM weapons** stay non-lethal. An EM hit to the head never takes anyone out.
 - **XP and credit:** the game treats each elimination as your kill. You get the usual kill XP, and quest objectives, bounties and kill counts see it as yours.
-- **Only your shots count.** Enemies and companions don't get one-hit headshots, and nothing changes for headshots against you.
+- **Only your hits take targets out.** A companion's or an enemy's hit can break a target's head, but the takedown waits for your next hit. Enemies and companions don't get one-hit headshots, and nothing changes for headshots against you.
 
 ### What it doesn't do
 

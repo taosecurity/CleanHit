@@ -9,7 +9,7 @@
    - `sfmod.json`: the sf-mod-build project file (plugin name, version, script namespace, builder, zip layout).
    - `build.sh`: runs the build.
 
-3. **Prerequisites.** Windows; Starfield on Steam with the Starfield Creation Kit installed (it provides `Tools\Papyrus Compiler\PapyrusCompiler.exe`, `Tools\Archive2\Archive2.exe` and the game's script sources); the .NET 9 SDK; sf-mod-build 0.5.1 or later (https://github.com/taosecurity/sf-mod-build/releases) on PATH; Git Bash. Optional: sf-mod-check (https://github.com/taosecurity/sf-mod-check/releases) on PATH.
+3. **Prerequisites.** The build needs Windows, Starfield on Steam with the Starfield Creation Kit installed (it provides `Tools\Papyrus Compiler\PapyrusCompiler.exe`, `Tools\Archive2\Archive2.exe` and the game's script sources), the .NET 9 SDK, sf-mod-build 0.5.1 or later (https://github.com/taosecurity/sf-mod-build/releases) on PATH, and Git Bash. sf-mod-check (https://github.com/taosecurity/sf-mod-check/releases) on PATH is optional.
 
 4. **Prove the tools are there.** `sf-mod-build --help` prints its usage. `dotnet --version` prints 9.0 or later.
 
@@ -21,4 +21,4 @@
 
 8. **Changing the mod.** Change the scripts or the builder, bump `version` in `sfmod.json` and `ModVersion` in `Scripts/Source/CleanHit/QuestScript.psc`, add a `CHANGELOG.md` section, and rebuild. New records go after the existing ones so earlier FormIDs don't move. The plugin must keep editing no vanilla records. Never compile the scripts with `-release`: it strips the `Debug.Trace` log lines.
 
-9. **Limits.** The build reads the game's files and writes only inside this folder (`dist/`, `creations-out/`, `.build/`, `Builder/bin` and `Builder/obj`, and `yaml/` when `SPRIGGIT_CLI` is set). It uploads nothing. Don't commit built files (`.esm`, `.ba2`, `.pex`, zips) or any game files.
+9. **Limits.** The build reads the game's files and writes inside this folder (`dist/`, `creations-out/`, `.build/`, `Builder/bin` and `Builder/obj`, and `yaml/` when `SPRIGGIT_CLI` is set). Outside it, `dotnet` and Spriggit download their packages from nuget.org into the usual NuGet and Spriggit caches. It uploads nothing. Don't commit built files (`.esm`, `.ba2`, `.pex`, zips) or any game files.
