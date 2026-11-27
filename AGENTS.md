@@ -15,7 +15,7 @@
 
 5. **Build.** In Git Bash in the repo folder: `./build.sh`. It writes `dist/CleanHit.esm`, `dist/CleanHit - Main.ba2`, `dist/CleanHit-<version>.zip` and the Xbox archive in `creations-out/`. The log is `.build/sf-mod-build.log`.
 
-6. **Settings.** These environment variables are optional: `SF_MOD_BUILD` (path of sf-mod-build.exe), `SF_MOD_CHECK` (path of sf-mod-check.exe), `STARFIELD_DIR` (the game folder that holds `Data`), `SPRIGGIT_CLI` (path of `Spriggit.CLI.exe`; when set, `yaml/` is regenerated, reading the masters from `STARFIELD_DIR`'s `Data` folder or the default Steam one), `SPRIGGIT_VERSION` (default 0.41.0; the committed YAML was made with the unpublished fork package 0.41.1-taosecurity.4, so 0.41.0 renames some magic effect fields).
+6. **Settings.** These environment variables are optional: `SF_MOD_BUILD` (path of sf-mod-build.exe), `SF_MOD_CHECK` (the full path of sf-mod-check.exe; without it, sf-mod-build looks for sf-mod-check on PATH), `STARFIELD_DIR` (the game folder that holds `Data`), `SPRIGGIT_CLI` (path of `Spriggit.CLI.exe`; when set, `yaml/` is regenerated, reading the masters from `STARFIELD_DIR`'s `Data` folder or the default Steam one), `SPRIGGIT_VERSION` (default 0.41.0; the committed YAML was made with the unpublished fork package 0.41.1-taosecurity.4, so 0.41.0 renames some magic effect fields).
 
 7. **Exit codes.** `build.sh` exits 0 when the build (and the zip check, when sf-mod-check is found) passes, and non-zero at the first step that fails, with the reason on stderr or in the log.
 
