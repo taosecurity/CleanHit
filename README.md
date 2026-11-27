@@ -2,23 +2,22 @@
 
 A shot to the head that breaks a hostile NPC's head takes them out. That's the whole mod. You get the normal kill XP, just as if your weapon had finished them.
 
-Version 1.0.1. Made for Starfield 1.16.244. It doesn't need SFSE.
+This is version 1.0.1, made for Starfield 1.16.244. It doesn't need SFSE.
 
 ## What it does
 
-- **Who it affects:** non-essential NPCs within the mod's range of you that were already hostile to you before your shot. Characters the game marks essential (companions and key story NPCs, for example) are never affected.
-- **Friendly NPCs:** the shot that starts a fight never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. Once they're hostile, the next head-breaking hit does.
-- **What counts:** a hit from you that breaks the target's head. Their head is made very fragile, so one solid head hit is usually enough.
+- **Who it affects:** it affects non-essential NPCs within the mod's range of you that were already hostile to you before your shot. Characters the game marks essential (companions and key story NPCs, for example) are never affected.
+- **Friendly NPCs:** the shot that starts a fight never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. Once they're hostile, the next head-breaking hit does. If that first shot already broke their head, your next hit anywhere on them can count.
+- **What counts:** a hit from you that breaks the target's head counts. Their head is made very fragile, so one solid head hit is usually enough.
 - **EM weapons** stay non-lethal. An EM hit to the head never takes anyone out.
 - **XP and credit:** the elimination is done with damage from you, so the game treats it as your kill. You get the usual kill XP, and quest objectives, bounties and kill counts that track kills see it as yours.
 - **Only your shots count.** Enemies and companions don't get one-hit headshots, and nothing changes for headshots against you.
 
 ## What it doesn't do
 
-- No menu and no items. Its one setting, Show Debug Messages (PC only), is in Settings > Gameplay Options > Clean Hit (see Debug messages below).
-- No changes to vanilla records. The plugin only adds its own records, so it shouldn't conflict with other mods.
-- No changes to factions, quests, companions or crime.
-- No change to how kill XP works anywhere else.
+- It has no menu and no items. Its one setting, Show Debug Messages (PC only), is in Settings > Gameplay Options > Clean Hit (see Debug messages below).
+- It doesn't change vanilla records. The plugin only adds its own records, so it shouldn't conflict with other mods.
+- It doesn't change factions, quests, companions or crime, and it doesn't change how kill XP works anywhere else.
 
 ## Install
 
@@ -61,7 +60,7 @@ Clean Hit's lines start with `CleanHit:`:
 - `CleanHit: eliminated <target> with <weapon>` appears for each elimination.
 - `CleanHit: kill spell didn't kill ...` means the backup kill was used. That kill may not have given XP. Please include this line if you report a problem.
 - `CleanHit: tracking <target> at <distance> m, hostile <true/false>` means the actor became a target. Only targets react to head hits. These lines go to the log only, never on screen.
-- `CleanHit: in combat with the player: <target>` means a target turned hostile (shown once per target); its next head-breaking hit counts.
+- `CleanHit: in combat with the player: <target>` means a target turned hostile (usually shown once per target); its next head-breaking hit counts.
 - `CleanHit: player hit ... wasn't hostile before this hit, no takedown` means the shot started the fight, so it didn't count.
 
 ### Debug messages
@@ -72,7 +71,7 @@ Open **Settings > Gameplay Options > Clean Hit** and set **Show Debug Messages (
 - hits, eliminations, "in combat" lines and scan counts also show on screen (tracking lines stay in the log, so a crowd doesn't flood the screen);
 - each `CleanHit: tracking ...` line also shows the actor's race and head condition (current / base).
 
-`CleanHit: hit event ...` is logged for every hit on a target, before any check, whether debug messages are on or off.
+`CleanHit: hit event ...` is logged for every hit you land on a target, before any check, whether debug messages are on or off.
 
 ## Building from source
 

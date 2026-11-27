@@ -10,8 +10,8 @@
 //   MGEF CleanHit_FindMGEF           script effect CleanHit:FindEffectScript: adds the actor to Targets
 //   SPEL CleanHit_FragileHeadSpell   ability on Targets members: head condition max -95, so one head hit breaks it
 //   SPEL CleanHit_KillSpell          cast by the player at a broken-headed target; damage = kill credited to the player
-//   KYWD CleanHit_Managed            on Targets members; only the old cloak's and probe's conditions test it
-//   FLST CleanHit_ScanKeywords       ActorTypeHuman + ActorTypeCreature: what CleanHit:TargetsScript's scan finds (0.1.7; the cloak records are unused since)
+//   KYWD CleanHit_Managed            on Targets members; only the old cloak's conditions test it (the probe script logs it)
+//   FLST CleanHit_ScanKeywords       ActorTypeHuman + ActorTypeCreature: unused since 0.1.9 (the finder quest's conditions name the keywords)
 //   GLOB CleanHit_Debug             unused since 0.1.11 except in the probe effect's condition (debug messages are the GMOP)
 //   MGEF CleanHit_ProbeMGEF          debug-only second effect on CleanHit_FindSpell (script CleanHit:ProbeEffectScript)
 //   MGEF CleanHit_DebugToggleMGEF    script CleanHit:DebugToggleEffectScript: since 0.1.11 only points to the Gameplay Option
@@ -338,7 +338,8 @@ var targetsScript = Script("CleanHit:TargetsScript", @"CleanHit\TargetsScript.ps
     ["CleanHit_FinderQuest"] = (finder.FormKey, NoAlias),
     ["CleanHit_Found"] = (finder.FormKey, 1),
 });
-// KillSpellWait has a default in the script and is left out of the regex (it has "= 0.5" before Auto).
+// Properties with a default in the script (KillSpellWait, HeadRecheckWait, ScanRadius, ScanInterval) are left out of the
+// regex, because they have "= value" before Auto.
 quest.VirtualMachineAdapter = new QuestAdapter
 {
     Version = 6, ObjectFormat = 2,

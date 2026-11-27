@@ -16,7 +16,7 @@ A shot to the head that breaks a hostile NPC's head takes them out. That's the w
 ### What it does
 
 - **Who it affects:** it affects non-essential NPCs near you that were already hostile to you before your shot. Characters the game marks essential, such as companions and key story NPCs, are never affected.
-- **Friendly NPCs:** the shot that starts a fight never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. Once they're hostile, the next head-breaking hit does.
+- **Friendly NPCs:** the shot that starts a fight never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. Once they're hostile, the next head-breaking hit does. If that first shot already broke their head, your next hit anywhere on them can count.
 - **What counts:** a hit from you that breaks the target's head counts. Heads are made very fragile, so one solid head hit is usually enough.
 - **EM weapons** stay non-lethal. An EM hit to the head never takes anyone out.
 - **XP and credit:** the game treats each elimination as your kill. You get the usual kill XP, and quest objectives, bounties and kill counts see it as yours.
@@ -63,7 +63,7 @@ Clean Hit has no requirements beyond the base game. It needs only `Starfield.esm
 
 ## Tested game version
 
-It was tested on Starfield 1.16.244 (Steam) on 2026-11-02, against human enemies at close range and at 50-73 m with long guns.
+It was tested on Starfield 1.16.244 (Steam) from 2026-11-02, against human enemies at close range and at 50-73 m with long guns. Version 1.0.1 passed its own in-game check on 2026-11-27.
 
 ## Source code
 
