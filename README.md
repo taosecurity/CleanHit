@@ -36,10 +36,10 @@ To turn it off without uninstalling, use the console with the quest's FormID, no
 
 ## Limits
 
-- **Range:** NPCs and creatures become fragile once they're within 200 m of you. Every 2 seconds the mod adds up to 40 of the closest new ones, so one that walks into range is picked up within about 2 seconds. A target stays fragile until it's about 300 m away, unloads or dies. (0.1.6's cloak spell missed NPCs near the player, and 0.1.7's search found no one at all. 0.1.9 lets the game pick them the way vanilla quests do.)
+- **Range:** NPCs and creatures become fragile once they're within 200 m of you. Every 2 seconds the mod looks at the 40 closest and adds any that aren't targets yet, so one that walks into range is usually picked up within about 2 seconds. A target stays fragile until it's about 300 m away, unloads or dies. (0.1.6's cloak spell missed NPCs near the player, and 0.1.7's search found no one at all. 0.1.9 lets the game pick them the way vanilla quests do.)
 - **Explosions:** an explosion that breaks a target's head also counts.
 - **Creatures and robots:** the mod is aimed at human NPCs. It only affects actors whose head condition the game tracks, so some creatures or robots may not be affected.
-- **Surrender:** once an enemy has been hostile to you, it stays a target while it's near you, so a head-breaking hit still takes it out after it surrenders.
+- **Surrender:** once the mod has seen an enemy fight you, it stays a target while it's near you, so a head-breaking hit still takes it out after it surrenders.
 
 ## Troubleshooting
 
@@ -55,12 +55,12 @@ bLoadDebugInformation=1
 The log is `Documents\My Games\Starfield\Logs\Script\Papyrus.0.log`. Files ending `.1` and higher are older sessions.
 
 Clean Hit's lines start with `CleanHit:`:
-- `CleanHit: 1.0.1 running, debug messages False` is logged when a game starts or loads. It means the mod is running. With debug messages on, it also shows on screen.
+- `CleanHit: 1.0.1 running, debug messages false` is logged when a game starts or loads. It means the mod is running. With debug messages on, it also shows on screen.
 - `CleanHit: scan found <N> nearby, tracking <M>` is logged a couple of seconds later (on screen too with debug messages on). N is how many NPCs and creatures the mod found near you. If N stays 0 in a busy place, the mod isn't finding anyone: please report it.
 - `CleanHit: started` means the mod has just started in this save.
 - `CleanHit: eliminated <target> with <weapon>` appears for each elimination.
 - `CleanHit: kill spell didn't kill ...` means the backup kill was used. That kill may not have given XP. Please include this line if you report a problem.
-- `CleanHit: tracking <target> at <distance> m, hostile <True/False>` means the actor became a target. Only targets react to head hits. These lines go to the log only, never on screen.
+- `CleanHit: tracking <target> at <distance> m, hostile <true/false>` means the actor became a target. Only targets react to head hits. These lines go to the log only, never on screen.
 - `CleanHit: in combat with the player: <target>` means a target turned hostile (shown once per target); its next head-breaking hit counts.
 - `CleanHit: player hit ... wasn't hostile before this hit, no takedown` means the shot started the fight, so it didn't count.
 

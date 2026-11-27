@@ -13,6 +13,8 @@
 #   SF_MOD_CHECK   path of sf-mod-check.exe, for the zip check and BuildKit's gap check (default: sf-mod-check on PATH)
 #   STARFIELD_DIR  the game folder, the one that holds Starfield.exe and Data (default: sf-mod-build finds the Steam copy)
 #   SPRIGGIT_CLI   path of Spriggit.CLI.exe; when set, yaml/ is regenerated from the new plugin (see the README)
+#   SPRIGGIT_VERSION  the Spriggit.Yaml.Starfield package for that step (default 0.41.0; the committed yaml/ was
+#                  made with the unpublished fork package 0.41.1-taosecurity.4, so 0.41.0 renames some fields)
 set -euo pipefail
 cd "$(dirname "$0")"
 P=CleanHit
@@ -53,7 +55,9 @@ if [ -n "${SPRIGGIT_CLI:-}" ]; then
   "$SPRIGGIT_CLI" serialize -i "dist/$P.esm" -o .build/yaml-new -g Starfield -p Spriggit.Yaml.Starfield \
     -v "${SPRIGGIT_VERSION:-0.41.0}" -d "$GAME/Data"
   [ -f .build/yaml-new/spriggit-meta.json ] || { echo "build.sh: Spriggit wrote no YAML; yaml/ is unchanged" >&2; exit 1; }
-  rm -rf yaml
+  rm -rf .build/yaml-old
+  [ ! -d yaml ] || mv yaml .build/yaml-old
   mv .build/yaml-new yaml
+  rm -rf .build/yaml-old
   echo "Wrote yaml/ with Spriggit.Yaml.Starfield ${SPRIGGIT_VERSION:-0.41.0}"
 fi

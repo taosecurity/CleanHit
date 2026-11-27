@@ -2,7 +2,7 @@
 //   dotnet run -c Release -- <Starfield Data folder> <output folder> <Scripts\Source folder>
 //
 // Records (all new; no vanilla record is edited):
-//   QUST CleanHit_Quest              start-game enabled; script CleanHit:QuestScript ("running" notice, debug switch); two aliases:
+//   QUST CleanHit_Quest              start-game enabled; script CleanHit:QuestScript ("running" notice, reads the debug Gameplay Option); two aliases:
 //        Player (forced to the player)  no spells since 0.1.7 (it carried CleanHit_CloakSpell before)
 //        Targets (collection)           -> CleanHit_Managed + CleanHit_FragileHeadSpell, script CleanHit:TargetsScript
 //   SPEL CleanHit_CloakSpell         ability: cloak that applies CleanHit_FindSpell around the player
@@ -10,7 +10,7 @@
 //   MGEF CleanHit_FindMGEF           script effect CleanHit:FindEffectScript: adds the actor to Targets
 //   SPEL CleanHit_FragileHeadSpell   ability on Targets members: head condition max -95, so one head hit breaks it
 //   SPEL CleanHit_KillSpell          cast by the player at a broken-headed target; damage = kill credited to the player
-//   KYWD CleanHit_Managed            marks Targets members so the cloak doesn't add them twice
+//   KYWD CleanHit_Managed            on Targets members; only the old cloak's and probe's conditions test it
 //   FLST CleanHit_ScanKeywords       ActorTypeHuman + ActorTypeCreature: what CleanHit:TargetsScript's scan finds (0.1.7; the cloak records are unused since)
 //   GLOB CleanHit_Debug             unused since 0.1.11 except in the probe effect's condition (debug messages are the GMOP)
 //   MGEF CleanHit_ProbeMGEF          debug-only second effect on CleanHit_FindSpell (script CleanHit:ProbeEffectScript)

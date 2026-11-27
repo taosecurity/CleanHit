@@ -30,10 +30,10 @@ A shot to the head that breaks a hostile NPC's head takes them out. That's the w
 
 ### Limits
 
-- **Range:** NPCs and creatures become targets once they're within 200 m of you. Every 2 seconds the mod adds up to 40 of the closest new ones, and a target stays one until it's about 300 m away, unloads or dies.
+- **Range:** NPCs and creatures become targets once they're within 200 m of you. Every 2 seconds the mod looks at the 40 closest and adds any that aren't targets yet, and a target stays one until it's about 300 m away, unloads or dies.
 - **Explosions:** an explosion that breaks a target's head also counts.
 - **Creatures and robots:** the mod is aimed at human NPCs. It only affects actors whose head condition the game tracks, so some creatures and robots may not be affected.
-- **Surrender:** once an enemy has been hostile to you, it stays a target while it's near you, so a head-breaking hit still takes it out after it surrenders.
+- **Surrender:** once the mod has seen an enemy fight you, it stays a target while it's near you, so a head-breaking hit still takes it out after it surrenders.
 
 ### Install
 
