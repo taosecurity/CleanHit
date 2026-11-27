@@ -32,6 +32,7 @@ command -v "$SMB" >/dev/null 2>&1 || {
 args=(build --log .build/sf-mod-build.log)
 [ -z "${STARFIELD_DIR:-}" ] || args+=(--game "$STARFIELD_DIR")
 SFMC="${SF_MOD_CHECK:-}"
+[ -z "$SFMC" ] || command -v "$SFMC" >/dev/null 2>&1 || { echo "build.sh: SF_MOD_CHECK not found: $SFMC" >&2; exit 1; }
 [ -n "$SFMC" ] || SFMC="$(command -v sf-mod-check 2>/dev/null || true)"
 if [ -n "$SFMC" ]; then
   args+=(--checker "$SFMC")

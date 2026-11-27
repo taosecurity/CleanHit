@@ -6,7 +6,7 @@
 //        Player (forced to the player)  no spells since 0.1.7 (it carried CleanHit_CloakSpell before)
 //        Targets (collection)           -> CleanHit_Managed + CleanHit_FragileHeadSpell, script CleanHit:TargetsScript
 //   SPEL CleanHit_CloakSpell         ability: cloak that applies CleanHit_FindSpell around the player
-//   SPEL CleanHit_FindSpell          the cloak's spell; its conditions pick living, loaded, non-essential actors (hostility is checked per hit)
+//   SPEL CleanHit_FindSpell          the cloak's spell; its conditions pick living, loaded, non-essential actors (hostility is marked by CleanHit:TargetsScript)
 //   MGEF CleanHit_FindMGEF           script effect CleanHit:FindEffectScript: adds the actor to Targets
 //   SPEL CleanHit_FragileHeadSpell   ability on Targets members: head condition max -95, so one head hit breaks it
 //   SPEL CleanHit_KillSpell          cast by the player at a broken-headed target; damage = kill credited to the player
@@ -124,7 +124,7 @@ findSpell.Effects.Add(new Effect
         Cond(new IsEssentialConditionData()),
         // No hostility check here (0.1.6): the cloak tests these conditions only when it first reaches an actor,
         // so NPCs reached while friendly were never picked up after turning hostile (test 20261030c, UC Marines).
-        // Hostility is checked when the hit lands (CleanHit:TargetsScript).
+        // CleanHit:TargetsScript marks hostility (when tracked, on combat with the player, on a hostile hit) and keeps the mark.
         Cond(MakeKeyword(managed.FormKey)),
         Cond(MakeHasEffect(findEffect.FormKey)),
         // Actors whose head is already at or near 0 (or that have no head condition) are left alone.
@@ -338,7 +338,7 @@ var targetsScript = Script("CleanHit:TargetsScript", @"CleanHit\TargetsScript.ps
     ["CleanHit_FinderQuest"] = (finder.FormKey, NoAlias),
     ["CleanHit_Found"] = (finder.FormKey, 1),
 });
-// Properties with a default in the script (KillSpellWait, HeadRecheckWait, ScanRadius, ScanInterval, ModVersion) are left out of the
+// Properties with a default in the scripts (KillSpellWait, HeadRecheckWait, ScanRadius and ScanInterval in TargetsScript; ModVersion in QuestScript) are left out of the
 // regex, because they have "= value" before Auto.
 quest.VirtualMachineAdapter = new QuestAdapter
 {

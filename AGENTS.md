@@ -1,13 +1,13 @@
 # Clean Hit: notes for AI assistants
 
-1. **Purpose.** Clean Hit is a Starfield mod: a player hit that breaks a hostile, non-essential NPC's head eliminates it, with normal kill XP. This repo is its source. Players install the built zip from https://www.nexusmods.com/starfield/mods/18947 or this repo's Releases page and don't need to build anything.
+1. **Purpose.** Clean Hit is a Starfield mod: a player hit on a non-essential target that the mod has marked hostile, while the target's head is broken, eliminates it with normal kill XP. The README's "What counts" section gives the exact rule. This repo is its source. Players install the built zip from https://www.nexusmods.com/starfield/mods/18947 or this repo's Releases page and don't need to build anything.
 
 2. **Layout.**
-   - `Scripts/Source/CleanHit/*.psc`: the five Papyrus scripts (all Clean Hit's own).
-   - `Builder/`: a C# program (.NET 9, Mutagen 0.54.4, BuildKit 0.6.2 from nuget.org) that writes `CleanHit.esm`. It is the only source of the plugin. `Builder/ids.lock.json` fixes the FormIDs; never edit or delete it.
-   - `yaml/`: Spriggit YAML made from the built plugin. Generated: never edit it by hand.
-   - `sfmod.json`: the sf-mod-build project file (plugin name, version, script namespace, builder, zip layout).
-   - `build.sh`: runs the build.
+   - `Scripts/Source/CleanHit/*.psc` holds the five Papyrus scripts, which are all Clean Hit's own.
+   - `Builder/` holds a C# program (.NET 9, Mutagen 0.54.4, BuildKit 0.6.2 from nuget.org) that writes `CleanHit.esm`. It is the only source of the plugin. `Builder/ids.lock.json` fixes the FormIDs; never edit or delete it.
+   - `yaml/` holds Spriggit YAML made from the built plugin. It is generated, so never edit it by hand.
+   - `sfmod.json` is the sf-mod-build project file (plugin name, version, script namespace, builder, zip layout).
+   - `build.sh` runs the build.
 
 3. **Prerequisites.** The build needs Windows, Starfield on Steam with the Starfield Creation Kit installed (it provides `Tools\Papyrus Compiler\PapyrusCompiler.exe`, `Tools\Archive2\Archive2.exe` and the game's script sources), the .NET 9 SDK, sf-mod-build 0.5.1 or later (https://github.com/taosecurity/sf-mod-build/releases) on PATH, and Git Bash. sf-mod-check (https://github.com/taosecurity/sf-mod-check/releases) on PATH is optional.
 
@@ -15,7 +15,7 @@
 
 5. **Build.** In Git Bash in the repo folder: `./build.sh`. It writes `dist/CleanHit.esm`, `dist/CleanHit - Main.ba2`, `dist/CleanHit-<version>.zip` and the Xbox archive in `creations-out/`. The log is `.build/sf-mod-build.log`.
 
-6. **Settings.** Environment variables: `SF_MOD_BUILD` (path of sf-mod-build.exe), `SF_MOD_CHECK` (path of sf-mod-check.exe), `STARFIELD_DIR` (the game folder that holds `Data`), `SPRIGGIT_CLI` (path of `Spriggit.CLI.exe`; when set, `yaml/` is regenerated, reading the masters from `STARFIELD_DIR`'s `Data` folder or the default Steam one), `SPRIGGIT_VERSION` (default 0.41.0; the committed YAML was made with the unpublished fork package 0.41.1-taosecurity.4, so 0.41.0 renames some magic effect fields).
+6. **Settings.** These environment variables are optional: `SF_MOD_BUILD` (path of sf-mod-build.exe), `SF_MOD_CHECK` (path of sf-mod-check.exe), `STARFIELD_DIR` (the game folder that holds `Data`), `SPRIGGIT_CLI` (path of `Spriggit.CLI.exe`; when set, `yaml/` is regenerated, reading the masters from `STARFIELD_DIR`'s `Data` folder or the default Steam one), `SPRIGGIT_VERSION` (default 0.41.0; the committed YAML was made with the unpublished fork package 0.41.1-taosecurity.4, so 0.41.0 renames some magic effect fields).
 
 7. **Exit codes.** `build.sh` exits 0 when the build (and the zip check, when sf-mod-check is found) passes, and non-zero at the first step that fails, with the reason on stderr or in the log.
 

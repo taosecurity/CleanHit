@@ -7,7 +7,7 @@ This is version 1.0.1, made for Starfield 1.16.244. It doesn't need SFSE.
 ## What it does
 
 - **Who it affects:** it affects non-essential NPCs and creatures within the mod's range of you. Characters the game marks essential (companions and key story NPCs, for example) are never affected.
-- **What counts:** a target counts once the mod has marked it hostile to you. The mod marks it when it starts tracking a target that's already hostile to you (so an enemy that hasn't noticed you yet counts), when the target enters combat with you, or when you hit it while it's hostile. Once it's marked, your hit takes it out if its head is broken when the hit lands, whatever broke it and wherever the hit lands. Heads are made very fragile, so one head shot usually does it.
+- **What counts:** a target counts once the mod has marked it hostile to you. The mod marks it when it starts tracking a target that's already hostile to you (so an enemy that hasn't noticed you yet counts), when the target enters combat with you, or when you land a non-EM hit on it while it's hostile. Once it's marked, your hit takes it out if its head is broken when the hit lands, whatever broke it and wherever the hit lands. Heads are made very fragile, so one head shot usually does it.
 - **What never counts:** your hit on a target the mod hasn't marked hostile never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. EM hits never count, so EM weapons stay non-lethal. Hits from companions and enemies never take anyone out: they can break a target's head, but the takedown waits for your hit. Nothing changes for headshots against you.
 - **XP and credit:** the elimination is done with damage from you, so the game treats it as your kill. You get the usual kill XP, and quest objectives, bounties and kill counts that track kills see it as yours.
 
@@ -54,10 +54,10 @@ Clean Hit's lines start with `CleanHit:`:
 - `CleanHit: 1.0.1 running, debug messages false` is logged when a game starts or loads. It means the mod is running. With debug messages on, it also shows on screen.
 - `CleanHit: scan found <N> nearby, tracking <M>` is logged a couple of seconds later (on screen too with debug messages on). N is how many NPCs and creatures the mod found near you. If N stays 0 in a busy place, the mod isn't finding anyone: please report it.
 - `CleanHit: started` means the mod has just started in this save.
-- `CleanHit: eliminated <target> with <weapon>` appears for each elimination.
+- `CleanHit: eliminated <target> with <weapon>` appears for each elimination by the mod's kill spell. The backup kill writes the "kill spell didn't kill" line below instead.
 - `CleanHit: kill spell didn't kill ...` means the backup kill was used. That kill may not have given XP. Please include this line if you report a problem.
 - `CleanHit: tracking <target> at <distance> m, hostile <true/false>` means the actor became a target. Only targets react to head hits. These lines go to the log only, never on screen.
-- `CleanHit: in combat with the player: <target>` means a target turned hostile (usually shown once per target); from then on the rule in What counts applies to it.
+- `CleanHit: in combat with the player: <target>` means a tracked target that wasn't marked hostile yet entered combat with you, so the mod marked it; from then on the rule in What counts applies to it. A target that was already hostile when the mod started tracking it shows `hostile true` on its tracking line instead, and gets no "in combat" line.
 - `CleanHit: player hit ... wasn't hostile before this hit, no takedown` means the mod hadn't marked the target hostile before this hit, so this hit didn't count.
 
 ### Debug messages
@@ -77,7 +77,7 @@ Players don't need this section: the download already holds the built mod. It is
 What's in the source:
 
 - `Scripts/Source/CleanHit/` holds the five Papyrus scripts (`.psc`). They are all Clean Hit's own; no Bethesda script source is included.
-- `Builder/` is a small C# program that writes `CleanHit.esm` with [Mutagen](https://github.com/Mutagen-Modding/Mutagen) 0.54.4 and [BuildKit](https://github.com/taosecurity/BuildKit) 0.6.2 (from nuget.org). The plugin has no Creation Kit project: the builder is the source of the plugin. `Builder/ids.lock.json` keeps every FormID where the first release put it.
+- `Builder/` is a small C# program that writes `CleanHit.esm` with [Mutagen](https://github.com/Mutagen-Modding/Mutagen) 0.54.4 and [BuildKit](https://github.com/taosecurity/BuildKit) 0.6.2 (from nuget.org). The plugin has no Creation Kit project: the builder is the source of the plugin. `Builder/ids.lock.json` keeps every FormID where 0.1.11 put it, the same as in 1.0.0 and 1.0.1.
 - `yaml/` is a readable copy of the plugin's records, made from the built plugin by [Spriggit](https://github.com/Mutagen-Modding/Spriggit). It is generated, so don't edit it: change the builder instead. It isn't used by the build.
 - `sfmod.json` is the project file for sf-mod-build, and `build.sh` runs the build.
 
