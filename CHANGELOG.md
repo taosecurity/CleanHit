@@ -8,7 +8,7 @@
 
 ## [0.1.12] - 2026-11-18
 - Version 0.1.12 moves the builder to BuildKit (with an ID lock) and labels the debug option "Show Debug Messages (PC only)".
-- `build.sh -Xbox` makes the build for Creations.
+- `build.sh -Xbox` made the build for Creations. Since the move to sf-mod-build, the Xbox archive is made when `sfmod.json` has `"xbox": true`.
 - The test plan for 0.1.12 has a smoke test, log rules and a results log.
 
 ## [0.1.11] - 2026-11-02

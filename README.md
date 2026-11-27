@@ -36,7 +36,7 @@ To turn it off without uninstalling, use the console with the quest's FormID, no
 
 ## Limits
 
-- **Range:** NPCs and creatures become fragile once they're within 200 m of you. The mod checks every 2 seconds and picks the 40 closest, so one that walks into range is picked up within about 2 seconds. (0.1.6's cloak spell missed NPCs near the player, and 0.1.7's search found no one at all. 0.1.9 lets the game pick them the way vanilla quests do.)
+- **Range:** NPCs and creatures become fragile once they're within 200 m of you. Every 2 seconds the mod adds up to 40 of the closest new ones, so one that walks into range is picked up within about 2 seconds. A target stays fragile until it's about 300 m away, unloads or dies. (0.1.6's cloak spell missed NPCs near the player, and 0.1.7's search found no one at all. 0.1.9 lets the game pick them the way vanilla quests do.)
 - **Explosions:** an explosion that breaks a target's head also counts.
 - **Creatures and robots:** the mod is aimed at human NPCs. It only affects actors whose head condition the game tracks, so some creatures or robots may not be affected.
 - **Surrender:** once an enemy has been hostile to you, it stays a target while it's near you, so a head-breaking hit still takes it out after it surrenders.
@@ -60,7 +60,7 @@ Clean Hit's lines start with `CleanHit:`:
 - `CleanHit: started` means the mod has just started in this save.
 - `CleanHit: eliminated <target> with <weapon>` appears for each elimination.
 - `CleanHit: kill spell didn't kill ...` means the backup kill was used. That kill may not have given XP. Please include this line if you report a problem.
-- `CleanHit: tracking <target> at <distance> m, hostile <true/false>` means the actor became a target. Only targets react to head hits. These lines go to the log only, never on screen.
+- `CleanHit: tracking <target> at <distance> m, hostile <True/False>` means the actor became a target. Only targets react to head hits. These lines go to the log only, never on screen.
 - `CleanHit: in combat with the player: <target>` means a target turned hostile (shown once per target); its next head-breaking hit counts.
 - `CleanHit: player hit ... wasn't hostile before this hit, no takedown` means the shot started the fight, so it didn't count.
 
@@ -99,11 +99,11 @@ To build, run this in Git Bash in the repo's folder:
 ./build.sh
 ```
 
-sf-mod-build compiles the scripts with the Creation Kit's Papyrus compiler, without `-release`, so the `Debug.Trace` log lines stay in. It then runs the builder, packs `CleanHit - Main.ba2` (and the Xbox archive in `creations-out/`) and writes `dist/CleanHit-1.0.1.zip`. The settings `SF_MOD_BUILD`, `SF_MOD_CHECK` and `STARFIELD_DIR` at the top of `build.sh` point it at other copies of the tools or the game. The version lives in `sfmod.json`.
+sf-mod-build compiles the scripts with the Creation Kit's Papyrus compiler, without `-release`, so the `Debug.Trace` log lines stay in. It then runs the builder, packs `CleanHit - Main.ba2` (and the Xbox archive in `creations-out/`) and writes `dist/CleanHit-1.0.1.zip`. The environment variables `SF_MOD_BUILD`, `SF_MOD_CHECK` and `STARFIELD_DIR` (listed at the top of `build.sh`) point it at other copies of the tools or the game. The version lives in `sfmod.json`.
 
 The plugin you build has the same records as the released one. The compiled scripts won't match the released `.pex` files byte for byte, because the compiler writes the build time and machine into them, so the BA2 differs too.
 
-The YAML in `yaml/` was made with a fork of Spriggit, package `Spriggit.Yaml.Starfield` 0.41.1-taosecurity.4, which pins Mutagen 0.54.4 and keeps every NPC tint layer. That fork isn't published as a package. Official Spriggit 0.41.0 reads the same records, but it writes some magic effect fields under older names (`UnknownInt2` instead of `CastingSoundLevel`, for example). To regenerate the YAML, set `SPRIGGIT_CLI` to the path of `Spriggit.CLI.exe` and `build.sh` regenerates `yaml/` with `Spriggit.Yaml.Starfield` 0.41.0 (or the version in `SPRIGGIT_VERSION`).
+The YAML in `yaml/` was made with a fork of Spriggit, package `Spriggit.Yaml.Starfield` 0.41.1-taosecurity.4, which pins Mutagen 0.54.4 and keeps every NPC tint layer. That fork isn't published as a package. Official Spriggit 0.41.0 reads the same records, but it writes some magic effect fields under older names (`UnknownInt2` instead of `CastingSoundLevel`, for example). To regenerate the YAML, set `SPRIGGIT_CLI` to the path of `Spriggit.CLI.exe` and `build.sh` regenerates `yaml/` with `Spriggit.Yaml.Starfield` 0.41.0 (or the version in `SPRIGGIT_VERSION`). Spriggit needs the game's `Data` folder: if Starfield isn't in the default Steam folder, set `STARFIELD_DIR` too.
 
 For AI assistants: see [AGENTS.md](AGENTS.md).
 

@@ -30,7 +30,7 @@ A shot to the head that breaks a hostile NPC's head takes them out. That's the w
 
 ### Limits
 
-- **Range:** NPCs and creatures become targets once they're within 200 m of you. The mod checks every 2 seconds and tracks the 40 closest.
+- **Range:** NPCs and creatures become targets once they're within 200 m of you. Every 2 seconds the mod adds up to 40 of the closest new ones, and a target stays one until it's about 300 m away, unloads or dies.
 - **Explosions:** an explosion that breaks a target's head also counts.
 - **Creatures and robots:** the mod is aimed at human NPCs. It only affects actors whose head condition the game tracks, so some creatures and robots may not be affected.
 - **Surrender:** once an enemy has been hostile to you, it stays a target while it's near you, so a head-breaking hit still takes it out after it surrenders.
@@ -76,6 +76,6 @@ The mod uses the MIT License. You may use, change and share Clean Hit, including
 ## Credits and thank yous
 
 - **SKK50** made [SKK Headshot Any Actor](https://www.nexusmods.com/starfield/mods/7124), which gave the idea of using head condition. Clean Hit is a separate, much smaller mod written from scratch, with none of that mod's scripts or records.
-- The Mutagen team's **[Mutagen](https://github.com/Mutagen-Modding/Mutagen)** and **[Spriggit](https://github.com/Mutagen-Modding/Spriggit)** were used to build the plugin.
+- The Mutagen team's **[Mutagen](https://github.com/Mutagen-Modding/Mutagen)** was used to build the plugin, and **[Spriggit](https://github.com/Mutagen-Modding/Spriggit)** to keep a readable copy of it.
 - **Bethesda Game Studios** made [Starfield](https://bethesda.net/en/game/starfield) and the [Creation Kit](https://store.steampowered.com/app/2722710/Starfield_Creation_Kit/), whose Papyrus compiler built the scripts.
 - **[Claude](https://www.anthropic.com/claude)** (Anthropic's AI model, Claude Opus 5.5, in [Claude Code](https://claude.com/claude-code)) helped program and test the mod.

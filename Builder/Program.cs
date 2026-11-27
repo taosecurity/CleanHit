@@ -3,7 +3,7 @@
 //
 // Records (all new; no vanilla record is edited):
 //   QUST CleanHit_Quest              start-game enabled; script CleanHit:QuestScript ("running" notice, debug switch); two aliases:
-//        Player (forced to the player)  -> CleanHit_CloakSpell
+//        Player (forced to the player)  no spells since 0.1.7 (it carried CleanHit_CloakSpell before)
 //        Targets (collection)           -> CleanHit_Managed + CleanHit_FragileHeadSpell, script CleanHit:TargetsScript
 //   SPEL CleanHit_CloakSpell         ability: cloak that applies CleanHit_FindSpell around the player
 //   SPEL CleanHit_FindSpell          the cloak's spell; its conditions pick living, loaded, non-essential actors (hostility is checked per hit)
@@ -12,9 +12,9 @@
 //   SPEL CleanHit_KillSpell          cast by the player at a broken-headed target; damage = kill credited to the player
 //   KYWD CleanHit_Managed            marks Targets members so the cloak doesn't add them twice
 //   FLST CleanHit_ScanKeywords       ActorTypeHuman + ActorTypeCreature: what CleanHit:TargetsScript's scan finds (0.1.7; the cloak records are unused since)
-//   GLOB CleanHit_Debug             0 = off; 1 = on-screen messages + CleanHit_ProbeMGEF logs every nearby actor
+//   GLOB CleanHit_Debug             unused since 0.1.11 except in the probe effect's condition (debug messages are the GMOP)
 //   MGEF CleanHit_ProbeMGEF          debug-only second effect on CleanHit_FindSpell (script CleanHit:ProbeEffectScript)
-//   MGEF CleanHit_DebugToggleMGEF    script CleanHit:DebugToggleEffectScript: switches CleanHit_Debug, gives the item back
+//   MGEF CleanHit_DebugToggleMGEF    script CleanHit:DebugToggleEffectScript: since 0.1.11 only points to the Gameplay Option
 //   ALCH CleanHit_DebugToggle        "Clean Hit Debug Toggle" Aid item (0.1.8; the console can't find the quest by name)
 //   GMOP CleanHit_Option_Debug       0.1.11: Gameplay Options > Clean Hit > Show Debug Messages (default OFF), in group
 //                                    CleanHit_Options; replaces the Debug Toggle item (still built, taken back on load)
