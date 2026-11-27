@@ -1,17 +1,15 @@
 # Clean Hit
 
-A shot to the head that breaks a hostile NPC's head takes them out. That's the whole mod. You get the normal kill XP, just as if your weapon had finished them.
+A shot to the head that breaks a hostile NPC's head takes them out. "What counts" below gives the exact rule. You get the normal kill XP, just as if your weapon had finished them.
 
 This is version 1.0.1, made for Starfield 1.16.244. It doesn't need SFSE.
 
 ## What it does
 
 - **Who it affects:** it affects non-essential NPCs within the mod's range of you that were already fighting you before your shot. Characters the game marks essential (companions and key story NPCs, for example) are never affected.
-- **Friendly NPCs:** the shot that starts a fight never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. Once they're fighting you, your next hit can count (see What counts).
-- **What counts:** a hit from you on a hostile target whose head is broken counts, wherever it lands. Heads are made very fragile, so usually your own head hit is what breaks it. If something else broke it first (the shot that started the fight, a companion or an explosion), your next hit anywhere on the target counts.
-- **EM weapons** stay non-lethal. An EM hit to the head never takes anyone out.
+- **What counts:** once a target is fighting you, your hit takes it out if the target's head is broken when your hit lands, whether your hit broke it or something else broke it earlier. The hit can land anywhere. Heads are made very fragile, so one head shot usually does it.
+- **What never counts:** the shot that starts a fight never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. EM hits never count, so EM weapons stay non-lethal. Hits from companions and enemies never take anyone out: they can break a target's head, but the takedown waits for your next hit. Nothing changes for headshots against you.
 - **XP and credit:** the elimination is done with damage from you, so the game treats it as your kill. You get the usual kill XP, and quest objectives, bounties and kill counts that track kills see it as yours.
-- **Only your hits take targets out.** A companion's or an enemy's hit can break a target's head, but the takedown waits for your next hit. Enemies and companions don't get one-hit headshots, and nothing changes for headshots against you.
 
 ## What it doesn't do
 
@@ -36,9 +34,8 @@ To turn it off without uninstalling, use the console with the quest's FormID, no
 ## Limits
 
 - **Range:** NPCs and creatures become fragile once they're within 200 m of you. Every 2 seconds the mod looks at the 40 closest and adds any that aren't targets yet, so one that walks into range is usually picked up within about 2 seconds. A target stays fragile until it's about 300 m away, unloads or dies. (0.1.6's cloak spell missed NPCs near the player, and 0.1.7's search found no one at all. 0.1.9 lets the game pick them the way vanilla quests do.)
-- **Explosions:** an explosion that breaks a target's head also counts.
 - **Creatures and robots:** the mod is aimed at human NPCs. It only affects actors whose head condition the game tracks, so some creatures or robots may not be affected.
-- **Surrender:** once the mod has seen an enemy fight you, it stays a target while it's near you, so a head-breaking hit still takes it out after it surrenders.
+- **Surrender:** once the mod has seen an enemy fight you, it stays a target while it's near you, so the rule in What counts still applies after it surrenders.
 
 ## Troubleshooting
 
@@ -60,7 +57,7 @@ Clean Hit's lines start with `CleanHit:`:
 - `CleanHit: eliminated <target> with <weapon>` appears for each elimination.
 - `CleanHit: kill spell didn't kill ...` means the backup kill was used. That kill may not have given XP. Please include this line if you report a problem.
 - `CleanHit: tracking <target> at <distance> m, hostile <true/false>` means the actor became a target. Only targets react to head hits. These lines go to the log only, never on screen.
-- `CleanHit: in combat with the player: <target>` means a target turned hostile (usually shown once per target); its next head-breaking hit counts.
+- `CleanHit: in combat with the player: <target>` means a target turned hostile (usually shown once per target); from then on the rule in What counts applies to it.
 - `CleanHit: player hit ... wasn't hostile before this hit, no takedown` means the shot started the fight, so it didn't count.
 
 ### Debug messages

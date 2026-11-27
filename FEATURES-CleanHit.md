@@ -11,16 +11,14 @@ A shot that breaks a hostile NPC's head takes them out in one hit, and you still
 
 ## Full description
 
-A shot to the head that breaks a hostile NPC's head takes them out. That's the whole mod. You get the normal kill XP, just as if your weapon had finished them.
+A shot to the head that breaks a hostile NPC's head takes them out. "What counts" below gives the exact rule. You get the normal kill XP, just as if your weapon had finished them.
 
 ### What it does
 
 - **Who it affects:** it affects non-essential NPCs near you that were already fighting you before your shot. Characters the game marks essential, such as companions and key story NPCs, are never affected.
-- **Friendly NPCs:** the shot that starts a fight never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. Once they're fighting you, your next hit can count (see What counts).
-- **What counts:** a hit from you on a hostile target whose head is broken counts, wherever it lands. Heads are made very fragile, so usually your own head hit is what breaks it. If something else broke it first (the shot that started the fight, a companion or an explosion), your next hit anywhere on the target counts.
-- **EM weapons** stay non-lethal. An EM hit to the head never takes anyone out.
+- **What counts:** once a target is fighting you, your hit takes it out if the target's head is broken when your hit lands, whether your hit broke it or something else broke it earlier. The hit can land anywhere. Heads are made very fragile, so one head shot usually does it.
+- **What never counts:** the shot that starts a fight never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. EM hits never count, so EM weapons stay non-lethal. Hits from companions and enemies never take anyone out: they can break a target's head, but the takedown waits for your next hit. Nothing changes for headshots against you.
 - **XP and credit:** the game treats each elimination as your kill. You get the usual kill XP, and quest objectives, bounties and kill counts see it as yours.
-- **Only your hits take targets out.** A companion's or an enemy's hit can break a target's head, but the takedown waits for your next hit. Enemies and companions don't get one-hit headshots, and nothing changes for headshots against you.
 
 ### What it doesn't do
 
@@ -31,9 +29,8 @@ A shot to the head that breaks a hostile NPC's head takes them out. That's the w
 ### Limits
 
 - **Range:** NPCs and creatures become targets once they're within 200 m of you. Every 2 seconds the mod looks at the 40 closest and adds any that aren't targets yet, and a target stays one until it's about 300 m away, unloads or dies.
-- **Explosions:** an explosion that breaks a target's head also counts.
 - **Creatures and robots:** the mod is aimed at human NPCs. It only affects actors whose head condition the game tracks, so some creatures and robots may not be affected.
-- **Surrender:** once the mod has seen an enemy fight you, it stays a target while it's near you, so a head-breaking hit still takes it out after it surrenders.
+- **Surrender:** once the mod has seen an enemy fight you, it stays a target while it's near you, so the rule in What counts still applies after it surrenders.
 
 ### Install
 
