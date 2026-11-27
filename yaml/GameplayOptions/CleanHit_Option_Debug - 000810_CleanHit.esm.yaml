@@ -1,0 +1,34 @@
+FormKey: 000810:CleanHit.esm
+EditorID: CleanHit_Option_Debug
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: '  Show Debug Messages (PC only)'
+Description:
+  TargetLanguage: English
+  Value: >-
+    Shows Clean Hit's log lines on screen: the scan count, "in combat", each hit on a tracked NPC and each elimination. Set it to ENABLE when reporting a problem. The lines always go to the Papyrus log when Papyrus logging is on. PC only: Xbox and PlayStation can't show debug lines.
+
+
+    <font color="#EDEDED">DISABLE</font>: Default value of this option.
+Data:
+  MutagenObjectType: BoolGameplayOptionData
+  Value1: False
+  Value2: False
+Rewards:
+- Description:
+    TargetLanguage: English
+    Value: ''
+  SettingValue: 0
+  Name:
+    TargetLanguage: English
+    Value: DISABLE
+  RewardValue: 0
+- Description:
+    TargetLanguage: English
+    Value: ''
+  SettingValue: 1
+  Name:
+    TargetLanguage: English
+    Value: ENABLE
+  RewardValue: 0

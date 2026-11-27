@@ -1,0 +1,2 @@
+# build.sh must keep LF line endings, or Git Bash fails on a Windows checkout.
+*.sh text eol=lf

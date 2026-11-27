@@ -1,0 +1,10 @@
+FormKey: 000811:CleanHit.esm
+EditorID: CleanHit_Options
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: Clean Hit
+Options:
+  MutagenObjectType: GameplayOptionsGroupLeaf
+  GameplayOptions:
+  - 000810:CleanHit.esm

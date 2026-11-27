@@ -1,0 +1,45 @@
+FormKey: 00080E:CleanHit.esm
+MajorRecordFlagsRaw: 536870912
+VersionControl: 2110657
+EditorID: CleanHit_DebugToggle
+FormVersion: 582
+Version2: 13
+StarfieldMajorRecordFlags:
+- 0x20000000
+ObjectBounds:
+  First: -0.08850098, -0.06524568, -0.00024414062
+  Second: 0.0881958, 0.06524748, 0.021881104
+Name:
+  TargetLanguage: English
+  Value: Clean Hit Debug Toggle
+Keywords:
+- 2C1C7A:Starfield.esm
+Model:
+  File: Items\DataSlate\DataSlate01.nif
+  LightLayer: 1
+PickupSound:
+  Start: 10c3449f-c839-eda7-bff8-a0f047b771ba
+DropdownSound:
+  Start: 64d54583-b342-d93d-3ed7-31a7b7ecb5a8
+CraftingSound:
+  Start: beb644dc-3806-fc10-b40a-1fd694f5d6b9
+Description:
+  TargetLanguage: English
+  Value: "No longer used: Clean Hit's debug messages are in Settings > Gameplay Options > Clean Hit (0.1.11)."
+Flags:
+- NoAutoCalc
+- Medicine
+ConsumeSound:
+  Start: 0a4d489a-e280-64f8-fb68-8e1e1417bcb6
+AddictionName:
+  TargetLanguage: English
+  Value: ''
+Effects:
+- BaseEffect: 00080D:CleanHit.esm
+  Data:
+    Magnitude: 10
+    Duration: 5
+  EFIF: 0
+  MUID: 1
+MajorFlags:
+- Medicine

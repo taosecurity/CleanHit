@@ -1,0 +1,27 @@
+FormKey: 000808:CleanHit.esm
+VersionControl: 2110657
+EditorID: CleanHit_KillMGEF
+FormVersion: 582
+Version2: 7
+Name:
+  TargetLanguage: English
+  Value: CleanHit_KillMGEF
+SecondActorValue: 0002D4:Starfield.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+CastingSoundLevel: VeryLoud
+CastType: FireAndForget
+TargetType: Touch
+DualCastingScale: 1
+Flags:
+- Hostile
+- Detrimental
+- NoDuration
+- NoArea
+- HideInUI
+Unknown2: '[]'
+Description:
+  TargetLanguage: English
+  Value: ''
+DATADataTypeState:
+- Break0

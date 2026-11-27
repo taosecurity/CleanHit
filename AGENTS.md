@@ -1,0 +1,24 @@
+# Clean Hit: notes for AI assistants
+
+1. **Purpose.** Clean Hit is a Starfield mod: a player hit that breaks a hostile, non-essential NPC's head eliminates it, with normal kill XP. This repo is its source. Players install the built zip from https://www.nexusmods.com/starfield/mods/18947 or this repo's Releases page and don't need to build anything.
+
+2. **Layout.**
+   - `Scripts/Source/CleanHit/*.psc`: the five Papyrus scripts (all Clean Hit's own).
+   - `Builder/`: a C# program (.NET 9, Mutagen 0.54.4, BuildKit 0.6.2 from nuget.org) that writes `CleanHit.esm`. It is the only source of the plugin. `Builder/ids.lock.json` fixes the FormIDs; never edit or delete it.
+   - `yaml/`: Spriggit YAML made from the built plugin. Generated: never edit it by hand.
+   - `sfmod.json`: the sf-mod-build project file (plugin name, version, script namespace, builder, zip layout).
+   - `build.sh`: runs the build.
+
+3. **Prerequisites.** Windows; Starfield on Steam with the Starfield Creation Kit installed (it provides `Tools\Papyrus Compiler\PapyrusCompiler.exe`, `Tools\Archive2\Archive2.exe` and the game's script sources); the .NET 9 SDK; sf-mod-build 0.5.1 or later (https://github.com/taosecurity/sf-mod-build/releases) on PATH; Git Bash. Optional: sf-mod-check (https://github.com/taosecurity/sf-mod-check/releases) on PATH.
+
+4. **Prove the tools are there.** `sf-mod-build --help` prints its usage. `dotnet --version` prints 9.0 or later.
+
+5. **Build.** In Git Bash in the repo folder: `./build.sh`. It writes `dist/CleanHit.esm`, `dist/CleanHit - Main.ba2`, `dist/CleanHit-<version>.zip` and the Xbox archive in `creations-out/`. The log is `.build/sf-mod-build.log`.
+
+6. **Settings.** Environment variables: `SF_MOD_BUILD` (path of sf-mod-build.exe), `SF_MOD_CHECK` (path of sf-mod-check.exe), `STARFIELD_DIR` (the game folder that holds `Data`), `SPRIGGIT_CLI` (path of `Spriggit.CLI.exe`; when set, `yaml/` is regenerated), `SPRIGGIT_VERSION` (default 0.41.0).
+
+7. **Exit codes.** `build.sh` exits 0 when the build (and the zip check, when sf-mod-check is found) passes, and non-zero at the first step that fails, with the reason on stderr or in the log.
+
+8. **Changing the mod.** Change the scripts or the builder, bump `version` in `sfmod.json` and `ModVersion` in `Scripts/Source/CleanHit/QuestScript.psc`, add a `CHANGELOG.md` section, and rebuild. New records go after the existing ones so earlier FormIDs don't move. The plugin must keep editing no vanilla records. Never compile the scripts with `-release`: it strips the `Debug.Trace` log lines.
+
+9. **Limits.** The build reads the game's files and writes only inside this folder (`dist/`, `creations-out/`, `.build/`, `Builder/bin` and `Builder/obj`, and `yaml/` when `SPRIGGIT_CLI` is set). It uploads nothing. Don't commit built files (`.esm`, `.ba2`, `.pex`, zips) or any game files.

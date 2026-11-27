@@ -1,0 +1,23 @@
+FormKey: 000804:CleanHit.esm
+VersionControl: 2110657
+EditorID: CleanHit_CloakMGEF
+FormVersion: 582
+Version2: 3
+Name:
+  TargetLanguage: English
+  Value: CleanHit_CloakMGEF
+Archetype:
+  MutagenObjectType: MagicEffectCloakArchetype
+  Association: 000803:CleanHit.esm
+CastingSoundLevel: VeryLoud
+DualCastingScale: 1
+Flags:
+- NoHitEvent
+- NoDuration
+- HideInUI
+Unknown2: '[]'
+Description:
+  TargetLanguage: English
+  Value: ''
+DATADataTypeState:
+- Break0

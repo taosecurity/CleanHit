@@ -1,0 +1,20 @@
+FormKey: 000807:CleanHit.esm
+VersionControl: 2110657
+EditorID: CleanHit_FragileHeadSpell
+FormVersion: 582
+Version2: 2
+Name:
+  TargetLanguage: English
+  Value: CleanHit_FragileHeadSpell
+EquipmentType: 013F44:Starfield.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Type:
+- Ability
+Effects:
+- BaseEffect: 000806:CleanHit.esm
+  Data:
+    Magnitude: 95
+  EFIF: 0
+  MUID: 1

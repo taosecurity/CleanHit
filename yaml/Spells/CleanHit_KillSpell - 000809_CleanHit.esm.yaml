@@ -1,0 +1,23 @@
+FormKey: 000809:CleanHit.esm
+VersionControl: 2110657
+EditorID: CleanHit_KillSpell
+FormVersion: 582
+Version2: 2
+Name:
+  TargetLanguage: English
+  Value: CleanHit_KillSpell
+EquipmentType: 013F44:Starfield.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+CastType: FireAndForget
+TargetType: Touch
+Effects:
+- BaseEffect: 000808:CleanHit.esm
+  Data:
+    Magnitude: 1000000
+  EFIF: 0
+  MUID: 1

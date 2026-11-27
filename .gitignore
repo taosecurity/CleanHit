@@ -1,0 +1,44 @@
+# Build output
+bin/
+obj/
+build/
+.build/
+dist/
+release/
+.xmake/
+.vs/
+*.log
+
+# Game files and built plugins/archives/binaries
+*.esm
+# Spriggit names record folders "<EditorID> - <FormID>_<plugin>.esm"; keep those
+!*.esm/
+*.esp
+*.esl
+*.ba2
+*.pex
+*.dll
+*.pdb
+*.lib
+*.exp
+*.exe
+
+# Original downloads and release packages
+*.zip
+*.7z
+*.rar
+
+# Game media (voice, lip sync, meshes, textures)
+*.wem
+*.wav
+*.ffxanim
+*.nif
+*.mesh
+*.dds
+
+
+# Probe projects
+/.probe/
+
+# Creations upload set (build.sh -Xbox)
+creations-out/

@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Builds Clean Hit from source with sf-mod-build (https://github.com/taosecurity/sf-mod-build).
+# sf-mod-build reads sfmod.json: it compiles the Papyrus scripts with the Creation Kit's compiler (never -release),
+# writes CleanHit.esm with the builder in Builder/ (Mutagen + BuildKit), packs "CleanHit - Main.ba2" (and the Xbox
+# archive in creations-out/) with the Creation Kit's Archive2, writes dist/CleanHit-<version>.zip, and checks the zip
+# with sf-mod-check when it can find it.
+#
+# Run from Git Bash in this folder:
+#   ./build.sh [version]          the version lives in sfmod.json; a version given here must match it
+#
+# Settings (environment variables, all optional):
+#   SF_MOD_BUILD   path of sf-mod-build.exe (default: sf-mod-build on PATH)
+#   SF_MOD_CHECK   path of sf-mod-check.exe, for the zip check and BuildKit's gap check (default: sf-mod-check on PATH)
+#   STARFIELD_DIR  the game folder, the one that holds Starfield.exe and Data (default: sf-mod-build finds the Steam copy)
+#   SPRIGGIT_CLI   path of Spriggit.CLI.exe; when set, yaml/ is regenerated from the new plugin (see the README)
+set -euo pipefail
+cd "$(dirname "$0")"
+P=CleanHit
+VERSION=$(sed -n 's/^ *"version": *"\([0-9.]*\)".*/\1/p' sfmod.json | head -1)
+[ -n "$VERSION" ] || { echo "build.sh: sfmod.json has no version" >&2; exit 1; }
+[ -z "${1:-}" ] || [ "$1" = "$VERSION" ] || { echo "build.sh: sfmod.json says $VERSION, not $1: change the version there" >&2; exit 1; }
+
+SMB="${SF_MOD_BUILD:-sf-mod-build}"
+command -v "$SMB" >/dev/null 2>&1 || {
+  echo "build.sh: sf-mod-build not found. Install it from https://github.com/taosecurity/sf-mod-build/releases" >&2
+  echo "          and put it on PATH, or set SF_MOD_BUILD to the full path of sf-mod-build.exe." >&2
+  exit 1
+}
+
+args=(build --log .build/sf-mod-build.log)
+[ -z "${STARFIELD_DIR:-}" ] || args+=(--game "$STARFIELD_DIR")
+SFMC="${SF_MOD_CHECK:-}"
+[ -n "$SFMC" ] || SFMC="$(command -v sf-mod-check 2>/dev/null || true)"
+if [ -n "$SFMC" ]; then
+  args+=(--checker "$SFMC")
+else
+  echo "build.sh: sf-mod-check not found, so the zip isn't checked (https://github.com/taosecurity/sf-mod-check/releases)."
+fi
+
+mkdir -p .build
+"$SMB" "${args[@]}"
+echo "Built dist/$P-$VERSION.zip (log: .build/sf-mod-build.log)"
+
+if [ -n "${SPRIGGIT_CLI:-}" ]; then
+  echo "== Spriggit YAML (yaml/)"
+  GAME="${STARFIELD_DIR:-C:/Program Files (x86)/Steam/steamapps/common/Starfield}"
+  [ -f "$SPRIGGIT_CLI" ] || { echo "build.sh: SPRIGGIT_CLI not found: $SPRIGGIT_CLI" >&2; exit 1; }
+  # Replace yaml/ only when it is an earlier Spriggit output.
+  if [ -d yaml ] && [ -n "$(ls -A yaml)" ]; then
+    [ -f yaml/spriggit-meta.json ] || { echo "build.sh: refusing to replace yaml/: it is not a Spriggit folder" >&2; exit 1; }
+    rm -rf yaml
+  fi
+  "$SPRIGGIT_CLI" serialize -i "dist/$P.esm" -o yaml -g Starfield -p Spriggit.Yaml.Starfield \
+    -v "${SPRIGGIT_VERSION:-0.41.0}" -d "$GAME/Data"
+fi

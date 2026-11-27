@@ -1,0 +1,20 @@
+{
+  "CleanHit_Quest": "800",
+  "CleanHit_Managed": "801",
+  "CleanHit_FindMGEF": "802",
+  "CleanHit_FindSpell": "803",
+  "CleanHit_CloakMGEF": "804",
+  "CleanHit_CloakSpell": "805",
+  "CleanHit_FragileHeadMGEF": "806",
+  "CleanHit_FragileHeadSpell": "807",
+  "CleanHit_KillMGEF": "808",
+  "CleanHit_KillSpell": "809",
+  "CleanHit_Debug": "80A",
+  "CleanHit_ProbeMGEF": "80B",
+  "CleanHit_ScanKeywords": "80C",
+  "CleanHit_DebugToggleMGEF": "80D",
+  "CleanHit_DebugToggle": "80E",
+  "CleanHit_FinderQuest": "80F",
+  "CleanHit_Option_Debug": "810",
+  "CleanHit_Options": "811"
+}

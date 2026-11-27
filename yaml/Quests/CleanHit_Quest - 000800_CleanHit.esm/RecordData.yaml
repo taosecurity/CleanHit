@@ -1,0 +1,78 @@
+FormKey: 000800:CleanHit.esm
+EditorID: CleanHit_Quest
+FormVersion: 582
+VirtualMachineAdapter:
+  Scripts:
+  - Name: CleanHit:QuestScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CleanHit_DebugToggle
+      Object: 00080E:CleanHit.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CleanHit_Option_Debug
+      Object: 000810:CleanHit.esm
+  Script:
+    Name: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 000800:CleanHit.esm
+      Alias: 1
+    Scripts:
+    - Name: CleanHit:TargetsScript
+      Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: CleanHit_CloakSpell
+        Object: 000805:CleanHit.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: CleanHit_FinderQuest
+        Object: 00080F:CleanHit.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: CleanHit_Found
+        Object: 00080F:CleanHit.esm
+        Alias: 1
+      - MutagenObjectType: ScriptObjectProperty
+        Name: CleanHit_KillSpell
+        Object: 000809:CleanHit.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: CleanHit_Option_Debug
+        Object: 000810:CleanHit.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: HealthAnimHeadCondition
+        Object: 00038A:Starfield.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: PlayerRef
+        Object: 000014:Starfield.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: WeaponTypeEM
+        Object: 27DF95:Starfield.esm
+Name:
+  TargetLanguage: English
+  Value: CleanHit_Quest
+Data:
+  Flags:
+  - StartGameEnabled
+  - StartsEnabled
+  Unused: 0x000000
+UnusedConditions: []
+Aliases:
+- MutagenObjectType: QuestReferenceAlias
+  Name: Player
+  ALFG: 0
+  ForcedReference: 000014:Starfield.esm
+  VoiceTypes: Null
+- MutagenObjectType: QuestCollectionAlias
+  Collection:
+  - ID: 1
+    ALAM: 0
+    ReferenceAlias:
+      ID: 1
+      Name: Targets
+      Flags:
+      - Optional
+      ALFG: 0
+      Keywords:
+      - 000801:CleanHit.esm
+      Spells:
+      - 000807:CleanHit.esm
+      VoiceTypes: Null

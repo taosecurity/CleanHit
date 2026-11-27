@@ -1,0 +1,63 @@
+FormKey: 00080F:CleanHit.esm
+EditorID: CleanHit_FinderQuest
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: CleanHit_FinderQuest
+Data:
+  Unused: 0x000000
+UnusedConditions: []
+Aliases:
+- MutagenObjectType: QuestReferenceAlias
+  Name: Player
+  ALFG: 0
+  ForcedReference: 000014:Starfield.esm
+  VoiceTypes: Null
+- MutagenObjectType: QuestCollectionAlias
+  Collection:
+  - ID: 1
+    MaxInitialFillCount: 40
+    ALAM: 0
+    ReferenceAlias:
+      ID: 1
+      Name: Found
+      Flags:
+      - Optional
+      - MatchingRefInLoadedArea
+      - AllowReserved
+      - MatchingRefForActorsOnly
+      ALFG: 0
+      ClosestToAlias: 0
+      Conditions:
+      - MutagenObjectType: ConditionFloat
+        Flags:
+        - OR
+        Data:
+          MutagenObjectType: HasKeywordConditionData
+          FirstParameter: 25E194:Starfield.esm
+        ComparisonValue: 1
+      - MutagenObjectType: ConditionFloat
+        Data:
+          MutagenObjectType: HasKeywordConditionData
+          FirstParameter: 1469CF:Starfield.esm
+        ComparisonValue: 1
+      - MutagenObjectType: ConditionFloat
+        Data:
+          MutagenObjectType: GetDeadConditionData
+      - MutagenObjectType: ConditionFloat
+        Data:
+          MutagenObjectType: GetDisabledConditionData
+      - MutagenObjectType: ConditionFloat
+        Data:
+          MutagenObjectType: HasLoaded3DConditionData
+        ComparisonValue: 1
+      - MutagenObjectType: ConditionFloat
+        Data:
+          MutagenObjectType: IsEssentialConditionData
+      - MutagenObjectType: ConditionFloat
+        CompareOperator: GreaterThanOrEqualTo
+        Data:
+          MutagenObjectType: GetValuePercentConditionData
+          FirstParameter: 00038A:Starfield.esm
+        ComparisonValue: 0.1
+      VoiceTypes: Null

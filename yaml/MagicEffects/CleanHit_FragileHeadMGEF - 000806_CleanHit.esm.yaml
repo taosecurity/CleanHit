@@ -1,0 +1,25 @@
+FormKey: 000806:CleanHit.esm
+VersionControl: 2110657
+EditorID: CleanHit_FragileHeadMGEF
+FormVersion: 582
+Version2: 2
+Name:
+  TargetLanguage: English
+  Value: CleanHit_FragileHeadMGEF
+SecondActorValue: 00038A:Starfield.esm
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+CastingSoundLevel: VeryLoud
+DualCastingScale: 1
+Flags:
+- Recover
+- Detrimental
+- NoDuration
+- NoArea
+- HideInUI
+Unknown2: '[]'
+Description:
+  TargetLanguage: English
+  Value: ''
+DATADataTypeState:
+- Break0

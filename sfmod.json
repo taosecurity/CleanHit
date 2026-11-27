@@ -1,0 +1,27 @@
+{
+  "plugin": "CleanHit.esm",
+  "version": "1.0.1",
+  "scripts": {
+    "source": "Scripts/Source",
+    "namespaces": [
+      "CleanHit"
+    ]
+  },
+  "builder": {
+    "project": "Builder",
+    "args": [
+      "{data}",
+      "{dist}",
+      "{scripts}"
+    ]
+  },
+  "xbox": true,
+  "zip": {
+    "folder": "dist",
+    "files": {
+      "README.md": "README-{name}.md",
+      "FEATURES-CleanHit.md": "FEATURES-{name}.md",
+      "LICENSE": "LICENSE-{name}.txt"
+    }
+  }
+}
