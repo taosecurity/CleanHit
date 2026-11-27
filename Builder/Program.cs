@@ -311,7 +311,7 @@ quest.Aliases = new()
 };
 
 // ---- scripts ---------------------------------------------------------------------------------------
-// Every property in the .psc must be mapped here (the names are checked, not the record types).
+// Every property without a default value in the .psc must be mapped here (the names are checked, not the record types).
 ScriptEntry Script(string name, string file, Dictionary<string, (FormKey Key, short Alias)> props)
 {
     var src = File.ReadAllText(Path.Combine(scriptDir, file));

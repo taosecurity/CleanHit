@@ -6,9 +6,9 @@ This is version 1.0.1, made for Starfield 1.16.244. It doesn't need SFSE.
 
 ## What it does
 
-- **Who it affects:** it affects non-essential NPCs within the mod's range of you that were already fighting you before your shot. Characters the game marks essential (companions and key story NPCs, for example) are never affected.
-- **What counts:** once a target is fighting you, your hit takes it out if the target's head is broken when your hit lands, whether your hit broke it or something else broke it earlier. The hit can land anywhere. Heads are made very fragile, so one head shot usually does it.
-- **What never counts:** the shot that starts a fight never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. EM hits never count, so EM weapons stay non-lethal. Hits from companions and enemies never take anyone out: they can break a target's head, but the takedown waits for your next hit. Nothing changes for headshots against you.
+- **Who it affects:** it affects non-essential NPCs and creatures within the mod's range of you. Characters the game marks essential (companions and key story NPCs, for example) are never affected.
+- **What counts:** a target counts once the mod has marked it hostile to you. The mod marks it when it starts tracking a target that's already hostile to you (so an enemy that hasn't noticed you yet counts), when the target enters combat with you, or when you hit it while it's hostile. Once it's marked, your hit takes it out if its head is broken when the hit lands, whatever broke it and wherever the hit lands. Heads are made very fragile, so one head shot usually does it.
+- **What never counts:** your hit on a target the mod hasn't marked hostile never counts, so a surprise headshot on a friendly or neutral NPC doesn't take them out. EM hits never count, so EM weapons stay non-lethal. Hits from companions and enemies never take anyone out: they can break a target's head, but the takedown waits for your hit. Nothing changes for headshots against you.
 - **XP and credit:** the elimination is done with damage from you, so the game treats it as your kill. You get the usual kill XP, and quest objectives, bounties and kill counts that track kills see it as yours.
 
 ## What it doesn't do
@@ -35,7 +35,7 @@ To turn it off without uninstalling, use the console with the quest's FormID, no
 
 - **Range:** NPCs and creatures become fragile once they're within 200 m of you. Every 2 seconds the mod looks at the 40 closest and adds any that aren't targets yet, so one that walks into range is usually picked up within about 2 seconds. A target stays fragile until it's about 300 m away, unloads or dies. (0.1.6's cloak spell missed NPCs near the player, and 0.1.7's search found no one at all. 0.1.9 lets the game pick them the way vanilla quests do.)
 - **Creatures and robots:** the mod is aimed at human NPCs. It only affects actors whose head condition the game tracks, so some creatures or robots may not be affected.
-- **Surrender:** once the mod has seen an enemy fight you, it stays a target while it's near you, so the rule in What counts still applies after it surrenders.
+- **Staying hostile:** a target the mod has marked hostile stays marked while it's near you, even if it surrenders or turns friendly again (after you pay a bounty, for example), so the rule in What counts still applies to it.
 
 ## Troubleshooting
 
@@ -58,7 +58,7 @@ Clean Hit's lines start with `CleanHit:`:
 - `CleanHit: kill spell didn't kill ...` means the backup kill was used. That kill may not have given XP. Please include this line if you report a problem.
 - `CleanHit: tracking <target> at <distance> m, hostile <true/false>` means the actor became a target. Only targets react to head hits. These lines go to the log only, never on screen.
 - `CleanHit: in combat with the player: <target>` means a target turned hostile (usually shown once per target); from then on the rule in What counts applies to it.
-- `CleanHit: player hit ... wasn't hostile before this hit, no takedown` means the shot started the fight, so it didn't count.
+- `CleanHit: player hit ... wasn't hostile before this hit, no takedown` means the mod hadn't marked the target hostile before this hit, so this hit didn't count.
 
 ### Debug messages
 

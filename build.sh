@@ -55,13 +55,10 @@ if [ -n "${SPRIGGIT_CLI:-}" ]; then
   "$SPRIGGIT_CLI" serialize -i "dist/$P.esm" -o .build/yaml-new -g Starfield -p Spriggit.Yaml.Starfield \
     -v "${SPRIGGIT_VERSION:-0.41.0}" -d "$GAME/Data"
   [ -f .build/yaml-new/spriggit-meta.json ] || { echo "build.sh: Spriggit wrote no YAML; yaml/ is unchanged" >&2; exit 1; }
-  rm -rf .build/yaml-old
-  [ ! -d yaml ] || mv yaml .build/yaml-old
-  if ! mv .build/yaml-new yaml; then
-    [ ! -d .build/yaml-old ] || mv .build/yaml-old yaml
-    echo "build.sh: couldn't move .build/yaml-new to yaml/ (is a file in it open?); yaml/ is unchanged" >&2
+  rm -rf yaml && mv .build/yaml-new yaml || {
+    echo "build.sh: couldn't replace yaml/ (is a file in it open?). The new copy is in .build/yaml-new;" \
+      "'git checkout -- yaml' restores the committed one." >&2
     exit 1
-  fi
-  rm -rf .build/yaml-old
+  }
   echo "Wrote yaml/ with Spriggit.Yaml.Starfield ${SPRIGGIT_VERSION:-0.41.0}"
 fi
