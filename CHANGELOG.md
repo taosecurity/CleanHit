@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.1] - 2026-11-28
+- **Only Unseen Enemies (optional).** This is a second setting, off by default. When it is on, a shot to the noggin takes out an enemy only while that enemy hasn't spotted you. It works for each enemy separately. Once an enemy has spotted you or is fighting you, Clean Hit leaves that enemy alone until the fight is over and it has lost track of you. This is a gameplay feature that encourages stealth. Thanks yazdaann for the request. The setting is in Settings > Gameplay Options > Clean Hit.
+- Also, hostility is now checked again on each hit. A target that surrenders, or guards who forgive you after you pay a bounty, are no longer taken out by a noggin shot. This is the change from 1.0.2, which was never released.
+- Known limits. The mod reads detection every 2 seconds, so an enemy that spots you less than about 2 seconds before your shot may still count. A hit within about a second of the enemy noticing you counts as unseen, because the takedown shot itself starts the fight. It isn't proven yet whether the stealth meter's CAUTION stage already counts as seen.
+- New log lines. The running line now ends with the option's state (`CleanHit: 1.1.1 running, debug messages False, only unseen False`). The line `CleanHit: player hit <target> with <weapon>: it had seen you (only unseen enemies), no takedown` appears only when the option is on. The lines `CleanHit: <target> has seen you`, `CleanHit: <target> has seen you (in combat)` and `CleanHit: <target> calmed down, unseen again` go to the log only. They are written whether or not the option is on.
+- The plugin changed this time, because it has one new option record. The scripts changed too.
+- Version 1.1.0 was a test build and was never released. In it, an enemy in the middle of a fight with you could briefly count as unseen again, for example while it was shooting your companion or while you were behind cover. In 1.1.1 an enemy counts as unseen again only once it is out of combat and no longer detects you.
+
+## [1.0.2] - 2026-11-27
+- Hostility is checked again on each of your hits, and every 2 seconds for each marked target. A target that isn't hostile to you any more (it surrendered, or guards forgave you after you paid a bounty) loses its mark, so a headshot no longer takes it out. The log shows `CleanHit: player hit ... not hostile any more, no takedown`, or `CleanHit: <target> isn't hostile any more, mark dropped` when a scan drops the mark.
+- Everything else works as before: EM hits, essential NPCs and the shot that starts a fight never count, and hits from companions and enemies only break heads. The plugin is unchanged; only the scripts changed.
+
 ## [1.0.1] - 2026-11-27
 - The debug option's description now ends "DISABLE: Default value of this option." and says "Set it to ENABLE when reporting a problem", so it matches the option's ENABLE and DISABLE values. Nothing else changed from 1.0.0.
 
