@@ -11,6 +11,9 @@ VirtualMachineAdapter:
     - MutagenObjectType: ScriptObjectProperty
       Name: CleanHit_Option_Debug
       Object: 000810:CleanHit.esm
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CleanHit_Option_StealthOnly
+      Object: 000812:CleanHit.esm
   Script:
     Name: ''
   Aliases:
@@ -37,6 +40,9 @@ VirtualMachineAdapter:
       - MutagenObjectType: ScriptObjectProperty
         Name: CleanHit_Option_Debug
         Object: 000810:CleanHit.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: CleanHit_Option_StealthOnly
+        Object: 000812:CleanHit.esm
       - MutagenObjectType: ScriptObjectProperty
         Name: HealthAnimHeadCondition
         Object: 00038A:Starfield.esm

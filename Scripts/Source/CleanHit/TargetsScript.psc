@@ -4,6 +4,13 @@ CleanHit_FragileHeadSpell (from the alias), so a single head hit breaks its head
 head broken and the NPC was already hostile to the player before that hit, the player casts CleanHit_KillSpell
 on the target. The player's own damage kills it, so the game credits the player and awards the normal kill XP.
 The shot that starts a fight never counts, so a surprise headshot on a friendly NPC doesn't take it out.
+Hostility is checked again on each hit and at each scan (1.0.2): a target that is no longer hostile (it surrendered,
+or guards forgave a paid bounty) loses its mark, and the hit doesn't take it out.
+Only Unseen Enemies (Gameplay Option, 1.1.0, off by default): a takedown also needs a target that hadn't seen the
+player before the hit. A target counts as seen once it fights the player (OnCombatStateChanged) or detects the player
+(IsDetectedBy, read at each scan), and unseen again once it's out of combat and no longer detects the player. The mark
+is ignored for SeenGrace seconds, because the takedown shot itself starts the fight and its combat event can arrive
+before its hit event.
 NPCs are found by a scan every ScanInterval seconds: it restarts CleanHit_FinderQuest, whose Found collection the
 game fills with the closest living, loaded, non-essential humans and creatures (0.1.9). The 0.1.6 cloak missed the
 NPCs close to the player (test 20261030d), and the 0.1.7 FindAllReferencesWithKeyword scan found nobody at all
@@ -15,6 +22,8 @@ Keyword Property WeaponTypeEM Auto Const Mandatory
 Spell Property CleanHit_KillSpell Auto Const Mandatory
 GameplayOption Property CleanHit_Option_Debug Auto Const Mandatory
 {Settings > Gameplay Options > Clean Hit > Show Debug Messages: ON = log lines also show on screen (0.1.11).}
+GameplayOption Property CleanHit_Option_StealthOnly Auto Const Mandatory
+{Settings > Gameplay Options > Clean Hit > Only Unseen Enemies: ON = only targets that hadn't seen the player (1.1.0).}
 Spell Property CleanHit_CloakSpell Auto Const Mandatory
 {The 0.1.6 cloak; removed from the player in saves that still have it.}
 Quest Property CleanHit_FinderQuest Auto Const Mandatory
@@ -29,6 +38,8 @@ float Property HeadRecheckWait = 0.2 Auto Const
 ; The scan: how far members may be before they're dropped (meters, as GetDistance reports) and how often (seconds).
 float Property ScanRadius = 200.0 Auto Const
 float Property ScanInterval = 2.0 Auto Const
+; Only Unseen Enemies: a seen mark younger than this (seconds) at the hit came from that same shot (1.1.0).
+float Property SeenGrace = 1.0 Auto Const
 int ScanTimerID = 1 Const
 
 ; The first scan after a start or load reports its count on screen; later ones only when the count changes (debug).
@@ -36,8 +47,13 @@ bool ReportNextScan = True
 int LastFoundCount = -1
 
 ; Members that were hostile to the player before the current hit (0.1.6). Filled when a member is added while
-; already hostile, when it enters combat with the player, and after any hit once it has turned hostile.
+; already hostile, when it enters combat with the player, and after any hit once it has turned hostile. A member that
+; isn't hostile any more (IsHostileNow) loses its mark at the next scan or hit (1.0.2).
 Actor[] Hostiles
+; Members that have seen the player (1.1.0), with the real time each was marked (SeenAt[i] belongs to Seen[i]).
+; Kept whether or not Only Unseen Enemies is on, so switching it on mid-fight reads the right state.
+Actor[] Seen
+float[] SeenAt
 ; Targets whose hit is being handled right now (0.1.10).
 Actor[] Busy
 
@@ -56,6 +72,15 @@ Function Start()
 	If PlayerRef.HasSpell(CleanHit_CloakSpell)
 		PlayerRef.RemoveSpell(CleanHit_CloakSpell)
 		Log("removed the old cloak")
+	EndIf
+	; 1.1.0: GetCurrentRealTime starts again at each game launch, so a seen time saved in an earlier session could look
+	; newer than any hit now. Everything marked before this start or load came before any hit after it: time 0.
+	If SeenAt
+		Int s = SeenAt.Length - 1
+		While s >= 0
+			SeenAt[s] = 0.0
+			s -= 1
+		EndWhile
 	EndIf
 	RegisterHits()
 	(GetOwningQuest() as CleanHit:QuestScript).Announce() ; "running" notice + debug toggle item (0.1.8)
@@ -121,9 +146,89 @@ Function Scan()
 		ObjectReference member = GetAt(i)
 		If member && PlayerRef.GetDistance(member) > ScanRadius * 1.5
 			Untrack(member)
+		Else
+			; 1.0.2: drop the mark of a member that isn't hostile any more, so the shot that would restart the fight
+			; (after a surrender or a paid bounty) doesn't count either.
+			Actor marked = member as Actor
+			If marked && Hostiles && Hostiles.Find(marked) >= 0 && !IsHostileNow(marked)
+				Unmark(marked)
+				Debug.Trace("CleanHit: " + marked + " isn't hostile any more, mark dropped")
+			EndIf
+			; 1.1.0: keep the seen marks current for hostile members and for members already marked seen.
+			If marked && ((Hostiles && Hostiles.Find(marked) >= 0) || (Seen && Seen.Find(marked) >= 0))
+				UpdateSeen(marked)
+			EndIf
 		EndIf
 		i -= 1
 	EndWhile
+EndFunction
+
+; Only Unseen Enemies (1.1.0): True while the target fights the player or detects the player.
+bool Function SeesPlayerNow(Actor akTarget)
+	If akTarget.GetCombatState() != 0 && akTarget.GetCombatTarget() == PlayerRef
+		Return True
+	EndIf
+	Return PlayerRef.IsDetectedBy(akTarget)
+EndFunction
+
+; The scan's update of one member's seen mark (1.1.0): marked once it sees the player, cleared once it has calmed down.
+; "marked" is read before the engine calls, so a mark the combat event makes during them is never cleared here, and
+; the time is read after them, so a late stamp only ever errs toward "unseen".
+; 1.1.1: "calmed down" means out of combat (combat state 0) and no longer detecting the player. In 1.1.0 a mark was
+; cleared whenever the enemy wasn't aiming at the player and couldn't see them, so in test 20261128 enemies in the
+; middle of a fight (shooting a companion, or with the player behind cover) flipped to "unseen" every few seconds.
+Function UpdateSeen(Actor akTarget)
+	bool marked = Seen && Seen.Find(akTarget) >= 0
+	If !marked
+		If SeesPlayerNow(akTarget) && MarkSeen(akTarget, Utility.GetCurrentRealTime())
+			Debug.Trace("CleanHit: " + akTarget + " has seen you")
+		EndIf
+	ElseIf akTarget.GetCombatState() == 0 && !PlayerRef.IsDetectedBy(akTarget)
+		Unsee(akTarget)
+		Debug.Trace("CleanHit: " + akTarget + " calmed down, unseen again")
+	EndIf
+EndFunction
+
+; Returns True only when the actor wasn't marked seen yet; an existing mark keeps its first time (1.1.0).
+bool Function MarkSeen(Actor akTarget, float afWhen)
+	If akTarget == None
+		Return False
+	EndIf
+	If Seen == None || SeenAt == None || Seen.Length != SeenAt.Length
+		Seen = new Actor[0] ; saves from 1.0.2 and earlier
+		SeenAt = new float[0]
+	EndIf
+	If Seen.Find(akTarget) >= 0
+		Return False
+	EndIf
+	If Seen.Length >= 128
+		Seen.Remove(0) ; arrays hold 128; the oldest entry is the least likely to still be nearby
+		SeenAt.Remove(0)
+	EndIf
+	Seen.Add(akTarget)
+	SeenAt.Add(afWhen)
+	Return True
+EndFunction
+
+Function Unsee(Actor akTarget)
+	If Seen && SeenAt
+		Int i = Seen.Find(akTarget)
+		If i >= 0
+			Seen.Remove(i)
+			If i < SeenAt.Length
+				SeenAt.Remove(i)
+			EndIf
+		EndIf
+	EndIf
+EndFunction
+
+; True when the target had seen the player before this hit: marked more than SeenGrace seconds before it (1.1.0).
+bool Function HadSeenPlayer(Actor akTarget, float afHitTime)
+	If Seen == None || SeenAt == None
+		Return False
+	EndIf
+	Int i = Seen.Find(akTarget)
+	Return i >= 0 && i < SeenAt.Length && SeenAt[i] < afHitTime - SeenGrace
 EndFunction
 
 Function AddTarget(Actor akTarget)
@@ -131,6 +236,11 @@ Function AddTarget(Actor akTarget)
 	Bool hostile = akTarget.IsHostileToActor(PlayerRef)
 	If hostile
 		MarkHostile(akTarget)
+	EndIf
+	If hostile && SeesPlayerNow(akTarget)
+		; 1.1.0: it had seen the player before it was tracked. Only hostile members: a seen mark on a friendly NPC can
+		; never block a takedown, and townspeople who see you would only slow every scan.
+		MarkSeen(akTarget, 0.0)
 	EndIf
 	If IsDebug()
 		; Log file only: on screen, a crowd would flood the notifications (0.1.9).
@@ -157,24 +267,42 @@ bool Function MarkHostile(Actor akTarget)
 	Return True
 EndFunction
 
-Function Untrack(ObjectReference akTarget)
-	RemoveRef(akTarget)
+; The same test the marks use: hostile to the player, or in combat with the player (1.0.2).
+bool Function IsHostileNow(Actor akTarget)
+	Return akTarget.IsHostileToActor(PlayerRef) || akTarget.GetCombatTarget() == PlayerRef
+EndFunction
+
+Function Unmark(Actor akTarget)
 	If Hostiles
-		Int i = Hostiles.Find(akTarget as Actor)
+		Int i = Hostiles.Find(akTarget)
 		If i >= 0
 			Hostiles.Remove(i)
 		EndIf
 	EndIf
 EndFunction
 
+Function Untrack(ObjectReference akTarget)
+	RemoveRef(akTarget)
+	Unmark(akTarget as Actor)
+	Unsee(akTarget as Actor)
+EndFunction
+
 Event OnCombatStateChanged(ObjectReference akSenderRef, ObjectReference akTarget, int aeCombatState)
-	If akTarget == PlayerRef && aeCombatState != 0 && MarkHostile(akSenderRef as Actor)
-		Log("in combat with the player: " + akSenderRef)
+	If akTarget == PlayerRef && aeCombatState != 0
+		Actor sender = akSenderRef as Actor
+		If MarkHostile(sender) ; first, as quick as in 1.0.2
+			Log("in combat with the player: " + akSenderRef)
+		EndIf
+		If MarkSeen(sender, Utility.GetCurrentRealTime())
+			Debug.Trace("CleanHit: " + akSenderRef + " has seen you (in combat)")
+		EndIf
 	EndIf
 EndEvent
 
 Event OnHit(ObjectReference akTarget, ObjectReference akAggressor, Form akSource, Projectile akProjectile, bool abPowerAttack, bool abSneakAttack, bool abBashAttack, bool abHitBlocked, string asMaterialName)
 	RegisterHits()
+	float hitTime = Utility.GetCurrentRealTime() ; 1.1.0, Only Unseen Enemies: before anything else can wait
+
 	Actor target = akTarget as Actor
 	; One hit at a time per target (0.1.10): two events from one shot (the weapon plus a legendary effect, or pellets)
 	; were both handled in test 20261102d, so one NPC was "eliminated" twice. The check and the Add below run with no
@@ -190,7 +318,7 @@ Event OnHit(ObjectReference akTarget, ObjectReference akAggressor, Form akSource
 		Busy.Add(target)
 	EndIf
 	Debug.Trace("CleanHit: hit event " + akTarget + " by " + akAggressor + " with " + akSource) ; always, since 0.1.7
-	HandleHit(target, akSource)
+	HandleHit(target, akSource, hitTime)
 	If target
 		Int b = Busy.Find(target)
 		If b >= 0
@@ -199,7 +327,7 @@ Event OnHit(ObjectReference akTarget, ObjectReference akAggressor, Form akSource
 	EndIf
 EndEvent
 
-Function HandleHit(Actor target, Form akSource)
+Function HandleHit(Actor target, Form akSource, float afHitTime)
 	; Find() also drops extra hits (shotgun pellets) on a target that's already being killed.
 	If target == None || Find(target) < 0 || target.IsDead()
 		Return
@@ -217,6 +345,17 @@ Function HandleHit(Actor target, Form akSource)
 			MarkHostile(target)
 		EndIf
 		Log("player hit " + target + " with " + akSource + ": wasn't hostile before this hit, no takedown")
+		Return
+	EndIf
+	If !IsHostileNow(target)
+		; Marked earlier, but not hostile now (1.0.2): it surrendered, or guards forgave a paid bounty.
+		Unmark(target)
+		Log("player hit " + target + " with " + akSource + ": not hostile any more, no takedown")
+		Return
+	EndIf
+	If IsStealthOnly() && HadSeenPlayer(target, afHitTime)
+		; Only Unseen Enemies (1.1.0): this target had already seen the player or was fighting the player.
+		Log("player hit " + target + " with " + akSource + ": it had seen you (only unseen enemies), no takedown")
 		Return
 	EndIf
 	Float head = target.GetValue(HealthAnimHeadCondition)
@@ -261,4 +400,8 @@ EndFunction
 
 bool Function IsDebug()
 	Return CleanHit_Option_Debug.GetValue() != 0.0
+EndFunction
+
+bool Function IsStealthOnly()
+	Return CleanHit_Option_StealthOnly.GetValue() != 0.0
 EndFunction

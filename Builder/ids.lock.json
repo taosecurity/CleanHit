@@ -16,5 +16,6 @@
   "CleanHit_DebugToggle": "80E",
   "CleanHit_FinderQuest": "80F",
   "CleanHit_Option_Debug": "810",
-  "CleanHit_Options": "811"
+  "CleanHit_Options": "811",
+  "CleanHit_Option_StealthOnly": "812"
 }

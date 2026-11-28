@@ -1,0 +1,34 @@
+FormKey: 000812:CleanHit.esm
+EditorID: CleanHit_Option_StealthOnly
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: '  Only Unseen Enemies'
+Description:
+  TargetLanguage: English
+  Value: >-
+    When set to ENABLE, a headshot takes out an enemy only while that enemy hasn't spotted you. Once it has seen you or is fighting you, a headshot doesn't take it out until it calms down. Enemies that haven't seen you still count.
+
+
+    <font color="#EDEDED">DISABLE</font>: Default value of this option.
+Data:
+  MutagenObjectType: BoolGameplayOptionData
+  Value1: False
+  Value2: False
+Rewards:
+- Description:
+    TargetLanguage: English
+    Value: ''
+  SettingValue: 0
+  Name:
+    TargetLanguage: English
+    Value: DISABLE
+  RewardValue: 0
+- Description:
+    TargetLanguage: English
+    Value: ''
+  SettingValue: 1
+  Name:
+    TargetLanguage: English
+    Value: ENABLE
+  RewardValue: 0
