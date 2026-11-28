@@ -16,7 +16,7 @@ This mod makes it possible to get a "clean hit" on a target by aiming at their n
 ### What it does
 
 - **Who it affects:** it affects non-essential NPCs and creatures within the mod's range of you. Characters the game marks essential (companions and key story NPCs, for example) are never affected.
-- **What counts:** a target counts once the mod has marked it hostile to you. The mod marks it when it starts tracking a target that's already hostile to you (so an enemy that hasn't noticed you yet counts), when the target enters combat with you, or when you land a non-EM hit on it while it's hostile. Once the mod has detected an enemy noggin, the code makes it fragile. Your shot will eliminate the target.
+- **What counts:** a target counts once the mod has marked it hostile to you. The mod marks it when it starts tracking a target that's already hostile to you (so an enemy that hasn't noticed you yet counts), when the target enters combat with you, or when you land a non-EM hit on it while it's hostile. Once the mod has detected an enemy noggin, the code makes it fragile. Your shot to the noggin will eliminate the target.
 - **What never counts:** your hit on a target the mod hasn't marked hostile never counts, so a surprise noggin shot on a friendly or neutral NPC doesn't take them out. Hostility is checked again on each hit. A target that surrenders, or guards who forgive you after you pay a bounty, are no longer taken out by a noggin shot. EM hits never count, so EM weapons stay non-lethal. Hits from companions and enemies never take anyone out. They can damage a target's noggin, but the takedown waits for your hit. Nothing changes for noggin shots against you.
 - **XP and credit:** the game treats each elimination as your kill. You get the usual kill XP, and quest objectives, bounties and kill counts see it as yours.
 - **Only Unseen Enemies (optional):** this is a second setting, off by default. When it is on, a shot to the noggin takes out an enemy only while that enemy hasn't spotted you. It works for each enemy separately. Once an enemy has spotted you or is fighting you, Clean Hit leaves that enemy alone until the fight is over and it has lost track of you. This is a gameplay feature that encourages stealth. Thanks yazdaann for the request.
@@ -65,6 +65,8 @@ Clean Hit has no requirements beyond the base game. It needs only `Starfield.esm
 It was tested on Starfield 1.16.244 (Steam). Version 1.1.1 passed its own in-game check on 2026-11-28.
 
 Of the new behavior in 1.1.1, only one case hasn't been tested in game yet. A guard who forgives you after you pay a bounty should no longer be taken out by a noggin shot. If you get the chance, please help test it. Get the guards to turn hostile, pay the bounty when a guard talks to you, wait about 5 seconds, and then land a noggin shot on that guard. Save first, because this gives you a bounty. Let me know in the comments whether the guard was taken out. If you turn on Show Debug Messages (PC only), the on-screen messages show what Clean Hit decided, which helps a lot.
+
+One question is also still open. It isn't proven yet whether the stealth meter's CAUTION stage already counts as seen by Only Unseen Enemies.
 
 ## Source code
 
