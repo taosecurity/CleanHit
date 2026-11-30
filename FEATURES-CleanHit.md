@@ -32,7 +32,7 @@ This mod makes it possible to get a "clean hit" on a target by aiming at their n
 
 - **Range:** NPCs and creatures become targets once they're within 200 m of you. Every 2 seconds the mod looks at the 40 closest and adds any that aren't targets yet, and a target stays one until it's about 300 m away, unloads or dies.
 - **Creatures and robots:** the mod is aimed at human NPCs. Robots are never affected, because their races don't carry the human or creature keyword the mod looks for. It only affects actors whose head condition the game tracks, so some creatures may not be affected either.
-- **Helmets Protect:** a spacesuit helmet counts only while it shows. An enemy whose helmet the game hides in a breathable place (or a mod that hides NPC helmets there) is not protected. A helmet from another mod counts only if it carries the game's spacesuit helmet keyword, as the game's own helmets do. A noggin shot that a showing helmet stopped still leaves the head broken, as without the option. If the helmet stops showing later (the enemy walks into breathable air, for example), or you turn the option off, your next hit takes it out.
+- **Helmets Protect:** a spacesuit helmet counts only while it shows. An enemy whose helmet the game hides in a breathable place (or a mod that hides NPC helmets there) is not protected. A helmet from another mod counts only if it carries the game's spacesuit helmet keyword, as the game's own helmets do. A noggin shot that a showing helmet stopped still leaves the head broken, as without the option. If the helmet stops showing later (the enemy walks into breathable air, for example), or you turn the option off, your next hit takes it out, unless Only Unseen Enemies is also on and the enemy has seen you.
 
 ### Install
 
