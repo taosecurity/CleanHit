@@ -6,7 +6,7 @@
 
 - **Helmets Protect (optional).** This is a third setting, off by default. When it is on, a shot to the noggin doesn't take out an enemy whose spacesuit helmet you can see. The mod asks the game the same question the game asks before it draws a helmet, so a helmet the game hides in breathable air doesn't protect, and hats and caps never do. Thanks GeekOnaLeash for the request. The setting is in Settings > Gameplay Options > Clean Hit.
 
-- There are new log lines. The running line now ends with all three settings (`CleanHit: 1.2.0 running, debug messages False, only unseen False, helmets protect False`). With Helmets Protect on, `CleanHit: player hit <target> with <weapon>: its helmet is on (helmets protect), no takedown` appears when a helmet stopped the takedown, and the hit line ends with `, no helmet showing` otherwise. With debug messages on, each tracking line ends with `helmet showing true` or `helmet showing false`.
+- There are new log lines. The running line now ends with all three settings (`CleanHit: 1.2.0 running, debug messages false, only unseen false, helmets protect false`). With Helmets Protect on, `CleanHit: player hit <target> with <weapon>: its helmet is on (helmets protect), no takedown` appears when a helmet stopped the takedown, and the hit line ends with `, no helmet showing` otherwise. With debug messages on, each tracking line ends with `helmet showing true` or `helmet showing false`.
 
 - The plugin changed this time, because it has one new option record. The scripts changed too.
 
@@ -21,7 +21,7 @@ With Papyrus logging on (the README says how) and Helmets Protect at ENABLE, the
 
 ### Fixes
 
-- Four small timing fixes make Only Unseen Enemies more reliable. Your hit's time is now read before anything else, so a stealth shot can't look later than the fight it started. An enemy that is still in a fight keeps its hostile mark, even while it is fighting your companion instead of you. A fight that starts during a scan no longer loses its "has seen you" mark. With an automatic weapon, a noggin hit right after a body hit that started the fight no longer counts as unseen. These fixes haven't been tested in game yet.
+- Four small timing fixes make Only Unseen Enemies more reliable. Your hit's time is now read before anything else, so a stealth shot can't look later than the fight it started. An enemy that is still in a fight keeps its hostile mark, even while it is fighting your companion instead of you. This means a marked guard who forgives you while it is still fighting someone else stays marked until that fight is over. A fight that starts during a scan no longer loses its "has seen you" mark. With an automatic weapon, a noggin hit right after a body hit that started the fight no longer counts as unseen, unless the two hits land within about 0.15 seconds of each other (so a shotgun's pellets never refuse each other). These fixes haven't been tested in game yet.
 
 - A rare, harmless Papyrus error ("Index 0 for GetAt is outside max range") no longer appears when an NPC leaves while a scan is running.
 

@@ -23,8 +23,8 @@ This is version 1.2.0, made for Starfield 1.16.244. It doesn't need SFSE.
 
 - **Range:** NPCs and creatures become targets once they're within 200 m of you. Every 2 seconds the mod looks at the 40 closest and adds any that aren't targets yet, and a target stays one until it's about 300 m away, unloads or dies.
 - **Creatures and robots:** the mod is aimed at human NPCs. Robots are never affected, because their races don't carry the human or creature keyword the mod looks for. It only affects actors whose head condition the game tracks, so some creatures may not be affected either.
-- **Hostility checks:** the mod checks whether each marked target is still hostile to you every 2 seconds and again at each of your hits. If your shot starts a new fight, that shot never counts. Your next hit can.
-- **Only Unseen Enemies:** the mod reads each enemy's detection every 2 seconds, so an enemy that spots you less than about 2 seconds before your shot may still count. A hit that lands within about a second of the enemy noticing you counts as unseen, because the takedown shot itself starts the fight. It isn't proven yet whether the stealth meter's CAUTION stage already counts as seen.
+- **Hostility checks:** the mod checks whether each marked target is still hostile to you every 2 seconds and again at each of your hits. If your shot starts a new fight, that shot never counts. Your next hit can. A marked target that is in any fight, even one with someone else, or that is still searching for you, stays marked until that fight is over. So a guard who forgives you while it is still fighting a creature can still be taken out until it calms down.
+- **Only Unseen Enemies:** the mod reads each enemy's detection every 2 seconds, so an enemy that spots you less than about 2 seconds before your shot may still count. A single shot that lands within about a second of the enemy noticing you counts as unseen, because the takedown shot itself starts the fight. A second hit right after it doesn't count, unless the two land within about 0.15 seconds of each other, as shotgun pellets or a very fast automatic weapon can. It isn't proven yet whether the stealth meter's CAUTION stage already counts as seen.
 - **Helmets Protect:** the mod asks the game the same question the game asks before it draws a helmet. A spacesuit helmet counts only while it shows. The game hides helmets in breathable places for NPCs that are set up that way, and mods that hide NPC helmets in breathable areas work the same way. An enemy whose helmet is hidden is not protected. A helmet from another mod counts only if it carries the game's spacesuit helmet keyword, as the game's own helmets do.
 
 ## Install
@@ -67,7 +67,7 @@ The log is `Documents\My Games\Starfield\Logs\Script\Papyrus.0.log`. Files endin
 
 Clean Hit's lines start with `CleanHit:`. Please include these lines if you report a problem. The lines you may see are listed below.
 
-- `CleanHit: 1.2.0 running, debug messages False, only unseen False, helmets protect False` is logged when a game starts or loads. It means the mod is running. It ends with the state of the three settings (True or False). With debug messages on, it also shows on screen.
+- `CleanHit: 1.2.0 running, debug messages false, only unseen false, helmets protect false` is logged when a game starts or loads. It means the mod is running. It ends with the state of the three settings (true or false). With debug messages on, it also shows on screen.
 - `CleanHit: scan found <N> nearby, tracking <M>` is logged a couple of seconds later (on screen too with debug messages on). N is how many NPCs and creatures the mod found near you. If N stays 0 in a busy place, the mod isn't finding anyone. Please report it.
 - `CleanHit: started` means the mod has just started in this save.
 - `CleanHit: eliminated <target> with <weapon>` appears for each elimination by the mod's kill spell. The backup kill writes the "kill spell didn't kill" line below instead.
@@ -91,7 +91,7 @@ Open **Settings > Gameplay Options > Clean Hit** and set **Only Unseen Enemies**
 
 ### Helmets Protect
 
-Open **Settings > Gameplay Options > Clean Hit** and set **Helmets Protect** to ENABLE (DISABLE by default). With it on, a noggin shot doesn't take out an enemy while its spacesuit helmet shows. Body shots and other damage stay vanilla, so you can still take that enemy down the normal way. The setting is saved with your game and takes effect at once. It works together with Only Unseen Enemies: with both on, a takedown needs an enemy that hasn't seen you and shows no helmet.
+Open **Settings > Gameplay Options > Clean Hit** and set **Helmets Protect** to ENABLE (DISABLE by default). With it on, no hit takes out an enemy while its spacesuit helmet shows, so you take that enemy down the normal way. A refused noggin shot still leaves its head broken, as without the option. If its helmet stops showing later (it walks into breathable air, for example), or you turn the option off, your next hit takes it out. The setting is saved with your game and takes effect at once. It works together with Only Unseen Enemies: with both on, a takedown needs an enemy that hasn't seen you and shows no helmet.
 
 ### Debug messages
 
