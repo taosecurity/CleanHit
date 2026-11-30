@@ -21,7 +21,7 @@ With Papyrus logging on (the README says how) and Helmets Protect at ENABLE, the
 
 ### Fixes
 
-- Three small timing fixes make Only Unseen Enemies more reliable. Your hit's time is now read before anything else, so a stealth shot can't look later than the fight it started. A fight that starts during a scan is much less likely to lose its "has seen you" mark. With an automatic weapon, a noggin hit soon after a body hit that started the fight usually no longer counts as unseen. These fixes haven't been tested in game yet.
+- Three small timing fixes make Only Unseen Enemies more reliable. Your hit's time is now read before anything else, so a stealth shot is less likely to look later than the fight it started. A fight that starts during a scan is much less likely to lose its "has seen you" mark. With an automatic weapon, a noggin hit soon after a body hit that started the fight usually no longer counts as unseen. These fixes haven't been tested in game yet.
 
 - A marked enemy that is still in a fight now keeps its hostile mark, even while it is fighting your companion instead of you. This applies whether or not Only Unseen Enemies is on. It also means a marked guard who forgives you while it is still fighting someone else stays marked until that fight is over.
 
