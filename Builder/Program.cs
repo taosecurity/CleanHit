@@ -20,6 +20,8 @@
 //                                    CleanHit_Options; replaces the Debug Toggle item (still built, taken back on load)
 //   GMOP CleanHit_Option_StealthOnly 1.1.0: Gameplay Options > Clean Hit > Only Unseen Enemies (default OFF), listed
 //                                    first in CleanHit_Options; read by both scripts
+//   GMOP CleanHit_Option_HelmetsProtect 1.2.0: Gameplay Options > Clean Hit > Helmets Protect (default OFF), second in
+//                                    CleanHit_Options; read by both scripts (TargetsScript also reads vanilla CNDF 0BEA53)
 //   QUST CleanHit_FinderQuest        0.1.9: restarted by each scan; the game fills its Found collection with the closest
 //                                    living, loaded, non-essential humans and creatures (FLST CleanHit_ScanKeywords unused since)
 // Each magic effect and spell is a copy of a vanilla record of the same kind, so the record layout matches.
@@ -286,7 +288,14 @@ var stealthOption = GameplayOptions.Bool(mod, "CleanHit_Option_StealthOnly", "  
     "When set to ENABLE, a headshot takes out an enemy only while that enemy hasn't spotted you. Once it has seen you " +
     "or is fighting you, a headshot doesn't take it out until it calms down. Enemies that haven't seen you still count.",
     false);
-GameplayOptions.Group(mod, "CleanHit_Options", "Clean Hit", [stealthOption, debugOption]);
+// 1.2.0 (a Nexus request, 2026-11-29): no takedown while the enemy's spacesuit helmet shows. The test is the vanilla
+// condition form the game uses to show helmets, so hidden helmets (breathable air, settlements) and hats don't count.
+var helmetOption = GameplayOptions.Bool(mod, "CleanHit_Option_HelmetsProtect", "  Helmets Protect",
+    "When set to ENABLE, a noggin shot doesn't take out an enemy whose spacesuit helmet you can see. A helmet the game " +
+    "hides in breathable air doesn't protect, and hats and caps never do.",
+    false);
+GameplayOptions.Group(mod, "CleanHit_Options", "Clean Hit", [stealthOption, helmetOption, debugOption]);
+var showHelmet = V<IConditionRecordGetter>("ActorShouldShowSpacesuitHelmet").FormKey; // CNDF 0BEA53
 
 // ---- quest ---------------------------------------------------------------------------------------
 quest.Name = "CleanHit_Quest";
@@ -343,11 +352,13 @@ var targetsScript = Script("CleanHit:TargetsScript", @"CleanHit\TargetsScript.ps
     ["CleanHit_KillSpell"] = (killSpell.FormKey, NoAlias),
     ["CleanHit_Option_Debug"] = (debugOption.FormKey, NoAlias),
     ["CleanHit_Option_StealthOnly"] = (stealthOption.FormKey, NoAlias),
+    ["CleanHit_Option_HelmetsProtect"] = (helmetOption.FormKey, NoAlias),
+    ["ActorShouldShowSpacesuitHelmet"] = (showHelmet, NoAlias),
     ["CleanHit_CloakSpell"] = (cloakSpell.FormKey, NoAlias),
     ["CleanHit_FinderQuest"] = (finder.FormKey, NoAlias),
     ["CleanHit_Found"] = (finder.FormKey, 1),
 });
-// Properties with a default in the scripts (KillSpellWait, HeadRecheckWait, ScanRadius, ScanInterval and SeenGrace in TargetsScript; ModVersion in QuestScript) are left out of the
+// Properties with a default in the scripts (KillSpellWait, HeadRecheckWait, ScanRadius, ScanInterval, SeenGrace and SameShotGap in TargetsScript; ModVersion in QuestScript) are left out of the
 // regex, because they have "= value" before Auto.
 quest.VirtualMachineAdapter = new QuestAdapter
 {
@@ -356,6 +367,7 @@ quest.VirtualMachineAdapter = new QuestAdapter
     {
         ["CleanHit_Option_Debug"] = (debugOption.FormKey, NoAlias),
         ["CleanHit_Option_StealthOnly"] = (stealthOption.FormKey, NoAlias),
+        ["CleanHit_Option_HelmetsProtect"] = (helmetOption.FormKey, NoAlias),
         ["CleanHit_DebugToggle"] = (toggleItem.FormKey, NoAlias),
     }) },
     Aliases = { new QuestFragmentAlias

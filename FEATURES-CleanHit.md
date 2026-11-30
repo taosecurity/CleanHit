@@ -1,6 +1,6 @@
 # Clean Hit
 
-Version: 1.1.1
+Version: 1.2.0
 Category: Gameplay
 Also fits: Weapons
 Why: It changes how fights play out by letting a noggin shot take out an enemy, without adding any weapons or items.
@@ -20,10 +20,11 @@ This mod makes it possible to get a "clean hit" on a target by aiming at their n
 - **What never counts:** your hit on a target the mod hasn't marked hostile never counts, so a surprise noggin shot on a friendly or neutral NPC doesn't take them out. Hostility is checked again on each hit. A target that surrenders, or guards who forgive you after you pay a bounty, are no longer taken out by a noggin shot. EM hits never count, so EM weapons stay non-lethal. Hits from companions and enemies never take anyone out. They can damage a target's noggin, but the takedown waits for your hit. Nothing changes for noggin shots against you.
 - **XP and credit:** the game treats each elimination as your kill. You get the usual kill XP, and quest objectives, bounties and kill counts see it as yours.
 - **Only Unseen Enemies (optional):** this is a second setting, off by default. When it is on, a shot to the noggin takes out an enemy only while that enemy hasn't spotted you. It works for each enemy separately. Once an enemy has spotted you or is fighting you, Clean Hit leaves that enemy alone until the fight is over and it has lost track of you. This is a gameplay feature that encourages stealth. Thanks yazdaann for the request.
+- **Helmets Protect (optional):** this is a third setting, off by default. When it is on, a shot to the noggin doesn't take out an enemy whose spacesuit helmet you can see. A helmet the game hides (in breathable air, for example) doesn't protect, and hats and caps never do. Thanks GeekOnaLeash for the request.
 
 ### What it doesn't do
 
-- It has no menu and no items. Its two settings, Show Debug Messages (PC only) and Only Unseen Enemies, are in Settings > Gameplay Options > Clean Hit, and both are disabled by default.
+- It has no menu and no items. Its three settings, Show Debug Messages (PC only), Only Unseen Enemies and Helmets Protect, are in Settings > Gameplay Options > Clean Hit, and all three are disabled by default.
 - It doesn't change vanilla records. The plugin only adds its own records, so it shouldn't conflict with other mods.
 - It doesn't change factions, quests, companions or crime, and it doesn't change how kill XP works anywhere else.
 
@@ -31,10 +32,11 @@ This mod makes it possible to get a "clean hit" on a target by aiming at their n
 
 - **Range:** NPCs and creatures become targets once they're within 200 m of you. Every 2 seconds the mod looks at the 40 closest and adds any that aren't targets yet, and a target stays one until it's about 300 m away, unloads or dies.
 - **Creatures and robots:** the mod is aimed at human NPCs. Robots are never affected, because their races don't carry the human or creature keyword the mod looks for. It only affects actors whose head condition the game tracks, so some creatures may not be affected either.
+- **Helmets Protect:** a spacesuit helmet counts only while it shows. An enemy whose helmet the game hides in a breathable place (or a mod that hides NPC helmets there) is not protected. A helmet from another mod counts only if it carries the game's spacesuit helmet keyword, as the game's own helmets do.
 
 ### Install
 
-Install `CleanHit-1.1.1.zip` with Vortex, MO2, another mod manager, or manually. To install by hand, copy `CleanHit.esm` and `CleanHit - Main.ba2` into your `Data` folder and enable `CleanHit.esm`. It's a small (light) master, so it doesn't use a full plugin slot. Load order doesn't matter.
+Install `CleanHit-1.2.0.zip` with Vortex, MO2, another mod manager, or manually. To install by hand, copy `CleanHit.esm` and `CleanHit - Main.ba2` into your `Data` folder and enable `CleanHit.esm`. It's a small (light) master, so it doesn't use a full plugin slot. Load order doesn't matter.
 
 To turn it off without uninstalling, use the console with the quest's FormID, not its name. Starfield's console doesn't find a mod's quest by name. The FormID is `FE`, then the plugin's 3-digit slot (Vortex's Plugins tab, "Mod Index" column, for example `FE 01A`), then `800`. For example, `stopquest FE01A800` turns it off and `startquest FE01A800` turns it back on.
 
@@ -54,7 +56,7 @@ bEnableTrace=1
 bLoadDebugInformation=1
 ```
 
-The log is `Documents\My Games\Starfield\Logs\Script\Papyrus.0.log`. Clean Hit's lines start with "CleanHit:", and "CleanHit: 1.1.1 running" means the mod is running. Please include these lines if you report a problem.
+The log is `Documents\My Games\Starfield\Logs\Script\Papyrus.0.log`. Clean Hit's lines start with "CleanHit:", and "CleanHit: 1.2.0 running" means the mod is running. Please include these lines if you report a problem.
 
 ## Requirements
 
@@ -62,9 +64,9 @@ Clean Hit has no requirements beyond the base game. It needs only `Starfield.esm
 
 ## Tested game version
 
-It was tested on Starfield 1.16.244 (Steam). Version 1.1.1 passed its own in-game check on 2026-11-28.
+It was tested on Starfield 1.16.244 (Steam). Version 1.1.1 passed its own in-game check on 2026-11-28, and version 1.2.0 passed its own on 2026-11-29. The 1.2.0 check covered takedowns and Helmets Protect, with hidden helmets included. The 1.2.0 timing fixes for Only Unseen Enemies haven't been tested in game yet.
 
-Of the new behavior in 1.1.1, only one case hasn't been tested in game yet. A guard who forgives you after you pay a bounty should no longer be taken out by a noggin shot. If you get the chance, please help test it. Get the guards to turn hostile, pay the bounty when a guard talks to you, wait about 5 seconds, and then land a noggin shot on that guard. Save first, because this gives you a bounty. Let me know in the comments whether the guard was taken out. If you turn on Show Debug Messages (PC only), the on-screen messages show what Clean Hit decided, which helps a lot.
+Of the behavior added in 1.1.1, only one case hasn't been tested in game yet. A guard who forgives you after you pay a bounty should no longer be taken out by a noggin shot. If you get the chance, please help test it. Get the guards to turn hostile, pay the bounty when a guard talks to you, wait about 5 seconds, and then land a noggin shot on that guard. Save first, because this gives you a bounty. Let me know in the comments whether the guard was taken out. If you turn on Show Debug Messages (PC only), the on-screen messages show what Clean Hit decided, which helps a lot.
 
 One question is also still open. It isn't proven yet whether the stealth meter's CAUTION stage already counts as seen by Only Unseen Enemies.
 

@@ -11,6 +11,9 @@ player before the hit. A target counts as seen once it fights the player (OnComb
 (IsDetectedBy, read at each scan), and unseen again once it's out of combat and no longer detects the player. The mark
 is ignored for SeenGrace seconds, because the takedown shot itself starts the fight and its combat event can arrive
 before its hit event.
+Helmets Protect (Gameplay Option, 1.2.0, off by default): a takedown also needs a target whose spacesuit helmet isn't
+showing. The test is the game's own condition form ActorShouldShowSpacesuitHelmet (the default object the game uses to
+show helmets), so a helmet the game hides in breathable air or a settlement doesn't protect, and hats never count.
 NPCs are found by a scan every ScanInterval seconds: it restarts CleanHit_FinderQuest, whose Found collection the
 game fills with the closest living, loaded, non-essential humans and creatures (0.1.9). The 0.1.6 cloak missed the
 NPCs close to the player (test 20261030d), and the 0.1.7 FindAllReferencesWithKeyword scan found nobody at all
@@ -24,6 +27,10 @@ GameplayOption Property CleanHit_Option_Debug Auto Const Mandatory
 {Settings > Gameplay Options > Clean Hit > Show Debug Messages: ON = log lines also show on screen (0.1.11).}
 GameplayOption Property CleanHit_Option_StealthOnly Auto Const Mandatory
 {Settings > Gameplay Options > Clean Hit > Only Unseen Enemies: ON = only targets that hadn't seen the player (1.1.0).}
+GameplayOption Property CleanHit_Option_HelmetsProtect Auto Const Mandatory
+{Settings > Gameplay Options > Clean Hit > Helmets Protect: ON = no takedown while the target's helmet shows (1.2.0).}
+ConditionForm Property ActorShouldShowSpacesuitHelmet Auto Const Mandatory
+{Vanilla CNDF 0BEA53: a spacesuit helmet and suit are worn and the helmet isn't hidden (breathable air, settlement, forced).}
 Spell Property CleanHit_CloakSpell Auto Const Mandatory
 {The 0.1.6 cloak; removed from the player in saves that still have it.}
 Quest Property CleanHit_FinderQuest Auto Const Mandatory
@@ -40,6 +47,8 @@ float Property ScanRadius = 200.0 Auto Const
 float Property ScanInterval = 2.0 Auto Const
 ; Only Unseen Enemies: a seen mark younger than this (seconds) at the hit came from that same shot (1.1.0).
 float Property SeenGrace = 1.0 Auto Const
+; Only Unseen Enemies: player hits on one target closer together than this (seconds) come from one shot (1.2.0).
+float Property SameShotGap = 0.15 Auto Const
 int ScanTimerID = 1 Const
 
 ; The first scan after a start or load reports its count on screen; later ones only when the count changes (debug).
@@ -54,6 +63,10 @@ Actor[] Hostiles
 ; Kept whether or not Only Unseen Enemies is on, so switching it on mid-fight reads the right state.
 Actor[] Seen
 float[] SeenAt
+; The real time of each member's last handled player hit (1.2.0; HitAt[i] belongs to Hit[i]). Used so a burst's later
+; shots don't get the seen grace that only the fight's first shot deserves.
+Actor[] Hit
+float[] HitAt
 ; Targets whose hit is being handled right now (0.1.10).
 Actor[] Busy
 
@@ -80,6 +93,14 @@ Function Start()
 		While s >= 0
 			SeenAt[s] = 0.0
 			s -= 1
+		EndWhile
+	EndIf
+	; 1.2.0: the same for the hit times; time 0 is older than any mark made after this start.
+	If HitAt
+		Int h = HitAt.Length - 1
+		While h >= 0
+			HitAt[h] = 0.0
+			h -= 1
 		EndWhile
 	EndIf
 	RegisterHits()
@@ -143,7 +164,12 @@ Function Scan()
 	LastFoundCount = count
 	i = GetCount() - 1
 	While i >= 0
-		ObjectReference member = GetAt(i)
+		; 1.2.0: another event (OnUnload, OnDying, a takedown) can untrack members while this loop waits on an engine
+		; call, so the collection may now be shorter than i (test 20261128, "Index 0 for GetAt is outside max range").
+		ObjectReference member = None
+		If i < GetCount()
+			member = GetAt(i)
+		EndIf
 		If member && PlayerRef.GetDistance(member) > ScanRadius * 1.5
 			Untrack(member)
 		Else
@@ -183,7 +209,9 @@ Function UpdateSeen(Actor akTarget)
 		If SeesPlayerNow(akTarget) && MarkSeen(akTarget, Utility.GetCurrentRealTime())
 			Debug.Trace("CleanHit: " + akTarget + " has seen you")
 		EndIf
-	ElseIf akTarget.GetCombatState() == 0 && !PlayerRef.IsDetectedBy(akTarget)
+	ElseIf akTarget.GetCombatState() == 0 && !PlayerRef.IsDetectedBy(akTarget) && !SeesPlayerNow(akTarget)
+		; 1.2.0: SeesPlayerNow reads combat and detection again just before the mark is cleared. A fight that started
+		; between the two calls above would otherwise lose its mark here, because MarkSeen skips an actor already marked.
 		Unsee(akTarget)
 		Debug.Trace("CleanHit: " + akTarget + " calmed down, unseen again")
 	EndIf
@@ -223,12 +251,66 @@ Function Unsee(Actor akTarget)
 EndFunction
 
 ; True when the target had seen the player before this hit: marked more than SeenGrace seconds before it (1.1.0).
+; 1.2.0: a younger mark also counts when an earlier player hit landed within SeenGrace of the mark, because then that
+; earlier hit started the fight (an automatic weapon's burst: a body hit, then a head hit within the grace).
 bool Function HadSeenPlayer(Actor akTarget, float afHitTime)
 	If Seen == None || SeenAt == None
 		Return False
 	EndIf
 	Int i = Seen.Find(akTarget)
-	Return i >= 0 && i < SeenAt.Length && SeenAt[i] < afHitTime - SeenGrace
+	If i < 0 || i >= SeenAt.Length
+		Return False
+	EndIf
+	float markedAt = SeenAt[i]
+	If markedAt < afHitTime - SeenGrace
+		Return True
+	EndIf
+	; The earlier hit may be handled just before or just after the combat event that made the mark, so either side
+	; counts. Hits less than SameShotGap apart are one shot (a shotgun's pellets), so they never refuse each other.
+	float lastHit = LastHitTime(akTarget)
+	Return lastHit > 0.0 && lastHit < afHitTime - SameShotGap && Math.Abs(markedAt - lastHit) <= SeenGrace
+EndFunction
+
+; The time of the last handled player hit on the target before this one, or 0 (1.2.0).
+float Function LastHitTime(Actor akTarget)
+	If Hit == None || HitAt == None
+		Return 0.0
+	EndIf
+	Int i = Hit.Find(akTarget)
+	If i < 0 || i >= HitAt.Length
+		Return 0.0
+	EndIf
+	Return HitAt[i]
+EndFunction
+
+Function NoteHit(Actor akTarget, float afWhen)
+	If Hit == None || HitAt == None || Hit.Length != HitAt.Length
+		Hit = new Actor[0] ; saves from 1.1.1 and earlier
+		HitAt = new float[0]
+	EndIf
+	Int i = Hit.Find(akTarget)
+	If i >= 0
+		HitAt[i] = afWhen
+		Return
+	EndIf
+	If Hit.Length >= 128
+		Hit.Remove(0) ; arrays hold 128; the oldest entry is the least likely to still be nearby
+		HitAt.Remove(0)
+	EndIf
+	Hit.Add(akTarget)
+	HitAt.Add(afWhen)
+EndFunction
+
+Function ForgetHit(Actor akTarget)
+	If Hit && HitAt
+		Int i = Hit.Find(akTarget)
+		If i >= 0
+			Hit.Remove(i)
+			If i < HitAt.Length
+				HitAt.Remove(i)
+			EndIf
+		EndIf
+	EndIf
 EndFunction
 
 Function AddTarget(Actor akTarget)
@@ -245,7 +327,8 @@ Function AddTarget(Actor akTarget)
 	If IsDebug()
 		; Log file only: on screen, a crowd would flood the notifications (0.1.9).
 		Debug.Trace("CleanHit: tracking " + akTarget + " at " + PlayerRef.GetDistance(akTarget) + " m, hostile " + hostile + ", race " + akTarget.GetRace() \
-			+ ", head " + akTarget.GetValue(HealthAnimHeadCondition) + " / " + akTarget.GetBaseValue(HealthAnimHeadCondition))
+			+ ", head " + akTarget.GetValue(HealthAnimHeadCondition) + " / " + akTarget.GetBaseValue(HealthAnimHeadCondition) \
+			+ ", helmet showing " + ActorShouldShowSpacesuitHelmet.IsTrue(akTarget))
 	Else
 		Debug.Trace("CleanHit: tracking " + akTarget + " at " + PlayerRef.GetDistance(akTarget) + " m, hostile " + hostile)
 	EndIf
@@ -268,8 +351,11 @@ bool Function MarkHostile(Actor akTarget)
 EndFunction
 
 ; The same test the marks use: hostile to the player, or in combat with the player (1.0.2).
+; 1.2.0: a marked member also stays hostile while it is in any fight. An actor that turned hostile only by being
+; attacked (an angered neutral NPC) fails both tests while it fights the player's companion, so in 1.1.1 it lost its
+; mark mid-fight. Only marked members are tested, so a guard fighting a creature never gains a mark this way.
 bool Function IsHostileNow(Actor akTarget)
-	Return akTarget.IsHostileToActor(PlayerRef) || akTarget.GetCombatTarget() == PlayerRef
+	Return akTarget.IsHostileToActor(PlayerRef) || akTarget.GetCombatTarget() == PlayerRef || akTarget.GetCombatState() != 0
 EndFunction
 
 Function Unmark(Actor akTarget)
@@ -285,6 +371,7 @@ Function Untrack(ObjectReference akTarget)
 	RemoveRef(akTarget)
 	Unmark(akTarget as Actor)
 	Unsee(akTarget as Actor)
+	ForgetHit(akTarget as Actor)
 EndFunction
 
 Event OnCombatStateChanged(ObjectReference akSenderRef, ObjectReference akTarget, int aeCombatState)
@@ -300,8 +387,10 @@ Event OnCombatStateChanged(ObjectReference akSenderRef, ObjectReference akTarget
 EndEvent
 
 Event OnHit(ObjectReference akTarget, ObjectReference akAggressor, Form akSource, Projectile akProjectile, bool abPowerAttack, bool abSneakAttack, bool abBashAttack, bool abHitBlocked, string asMaterialName)
+	; Only Unseen Enemies: the time is read first (1.2.0; 1.1.x read it after RegisterHits, which can wait under load
+	; and make a stealth shot look later than the combat event it started).
+	float hitTime = Utility.GetCurrentRealTime()
 	RegisterHits()
-	float hitTime = Utility.GetCurrentRealTime() ; 1.1.0, Only Unseen Enemies: before anything else can wait
 
 	Actor target = akTarget as Actor
 	; One hit at a time per target (0.1.10): two events from one shot (the weapon plus a legendary effect, or pellets)
@@ -320,6 +409,9 @@ Event OnHit(ObjectReference akTarget, ObjectReference akAggressor, Form akSource
 	Debug.Trace("CleanHit: hit event " + akTarget + " by " + akAggressor + " with " + akSource) ; always, since 0.1.7
 	HandleHit(target, akSource, hitTime)
 	If target
+		If Find(target) >= 0
+			NoteHit(target, hitTime) ; after HandleHit, so HandleHit sees only the hits before this one (1.2.0)
+		EndIf
 		Int b = Busy.Find(target)
 		If b >= 0
 			Busy.Remove(b)
@@ -358,6 +450,11 @@ Function HandleHit(Actor target, Form akSource, float afHitTime)
 		Log("player hit " + target + " with " + akSource + ": it had seen you (only unseen enemies), no takedown")
 		Return
 	EndIf
+	If IsHelmetsProtect() && ActorShouldShowSpacesuitHelmet.IsTrue(target)
+		; Helmets Protect (1.2.0): the target's spacesuit helmet is showing. A helmet the game hides doesn't count.
+		Log("player hit " + target + " with " + akSource + ": its helmet is on (helmets protect), no takedown")
+		Return
+	EndIf
 	Float head = target.GetValue(HealthAnimHeadCondition)
 	If head > 0.0 && !(akSource as Weapon)
 		; A spell riding on the shot (a legendary spacesuit effect such as Speedster, for example) can raise its hit
@@ -369,7 +466,11 @@ Function HandleHit(Actor target, Form akSource, float afHitTime)
 		EndIf
 		head = target.GetValue(HealthAnimHeadCondition)
 	EndIf
-	Log("player hit " + target + " with " + akSource + ", head condition " + head)
+	If IsHelmetsProtect()
+		Log("player hit " + target + " with " + akSource + ", head condition " + head + ", no helmet showing")
+	Else
+		Log("player hit " + target + " with " + akSource + ", head condition " + head)
+	EndIf
 	If head <= 0.0
 		Untrack(target)
 		CleanHit_KillSpell.Cast(PlayerRef, target)
@@ -404,4 +505,8 @@ EndFunction
 
 bool Function IsStealthOnly()
 	Return CleanHit_Option_StealthOnly.GetValue() != 0.0
+EndFunction
+
+bool Function IsHelmetsProtect()
+	Return CleanHit_Option_HelmetsProtect.GetValue() != 0.0
 EndFunction

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0] - 2026-11-29
+- **Helmets Protect (optional).** This is a third setting, off by default. When it is on, a shot to the noggin doesn't take out an enemy whose spacesuit helmet you can see. The mod asks the game the same question the game asks before it draws a helmet, so a helmet the game hides in breathable air doesn't protect, and hats and caps never do. Thanks GeekOnaLeash for the request. The setting is in Settings > Gameplay Options > Clean Hit.
+- Four small timing fixes make Only Unseen Enemies more reliable. Your hit's time is now read before anything else, so a stealth shot can't look later than the fight it started. An enemy that is still in a fight keeps its hostile mark, even while it is fighting your companion instead of you. A fight that starts during a scan no longer loses its "has seen you" mark. With an automatic weapon, a noggin hit right after a body hit that started the fight no longer counts as unseen.
+- A rare, harmless Papyrus error ("Index 0 for GetAt is outside max range") no longer appears when an NPC leaves while a scan is running.
+- There are new log lines. The running line now ends with all three settings (`CleanHit: 1.2.0 running, debug messages False, only unseen False, helmets protect False`). With Helmets Protect on, `CleanHit: player hit <target> with <weapon>: its helmet is on (helmets protect), no takedown` appears when a helmet stopped the takedown, and the hit line ends with `, no helmet showing` otherwise. With debug messages on, each tracking line ends with `helmet showing true` or `helmet showing false`.
+- The plugin changed this time, because it has one new option record. The scripts changed too.
+
 ## [1.1.1] - 2026-11-28
 - **Only Unseen Enemies (optional).** This is a second setting, off by default. When it is on, a shot to the noggin takes out an enemy only while that enemy hasn't spotted you. It works for each enemy separately. Once an enemy has spotted you or is fighting you, Clean Hit leaves that enemy alone until the fight is over and it has lost track of you. This is a gameplay feature that encourages stealth. Thanks yazdaann for the request. The setting is in Settings > Gameplay Options > Clean Hit.
 - Also, hostility is now checked again on each hit. A target that surrenders, or guards who forgive you after you pay a bounty, are no longer taken out by a noggin shot. This is the change from 1.0.2, which was never released.
@@ -9,7 +16,7 @@
 - Version 1.1.0 was a test build and was never released. In it, an enemy in the middle of a fight with you could briefly count as unseen again, for example while it was shooting your companion or while you were behind cover. In 1.1.1 an enemy counts as unseen again only once it is out of combat and no longer detects you.
 
 ## [1.0.2] - 2026-11-27
-- Hostility is checked again on each of your hits, and every 2 seconds for each marked target. A target that isn't hostile to you any more (it surrendered, or guards forgave you after you paid a bounty) loses its mark, so a headshot no longer takes it out. The log shows `CleanHit: player hit ... not hostile any more, no takedown`, or `CleanHit: <target> isn't hostile any more, mark dropped` when a scan drops the mark.
+- Hostility is checked again on each of your hits, and every 2 seconds for each marked target. A target that isn't hostile to you any more (it surrendered, or guards forgave you after you paid a bounty) loses its mark, so a noggin shot no longer takes it out. The log shows `CleanHit: player hit ... not hostile any more, no takedown`, or `CleanHit: <target> isn't hostile any more, mark dropped` when a scan drops the mark.
 - Everything else works as before: EM hits, essential NPCs and the shot that starts a fight never count, and hits from companions and enemies only break heads. The plugin is unchanged; only the scripts changed.
 
 ## [1.0.1] - 2026-11-27
@@ -60,4 +67,4 @@
 - Version 0.1.1 is compiled without `-release`.
 
 ## [0.1.0] - 2026-10-29
-- Version 0.1.0 is the first build. It makes eliminations headshot-only and keeps the normal kill XP.
+- Version 0.1.0 is the first build. It makes a noggin shot the only way to take out a target, and keeps the normal kill XP.

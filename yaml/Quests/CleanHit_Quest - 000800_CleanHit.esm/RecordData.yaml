@@ -12,6 +12,9 @@ VirtualMachineAdapter:
       Name: CleanHit_Option_Debug
       Object: 000810:CleanHit.esm
     - MutagenObjectType: ScriptObjectProperty
+      Name: CleanHit_Option_HelmetsProtect
+      Object: 000813:CleanHit.esm
+    - MutagenObjectType: ScriptObjectProperty
       Name: CleanHit_Option_StealthOnly
       Object: 000812:CleanHit.esm
   Script:
@@ -24,6 +27,9 @@ VirtualMachineAdapter:
     Scripts:
     - Name: CleanHit:TargetsScript
       Properties:
+      - MutagenObjectType: ScriptObjectProperty
+        Name: ActorShouldShowSpacesuitHelmet
+        Object: 0BEA53:Starfield.esm
       - MutagenObjectType: ScriptObjectProperty
         Name: CleanHit_CloakSpell
         Object: 000805:CleanHit.esm
@@ -40,6 +46,9 @@ VirtualMachineAdapter:
       - MutagenObjectType: ScriptObjectProperty
         Name: CleanHit_Option_Debug
         Object: 000810:CleanHit.esm
+      - MutagenObjectType: ScriptObjectProperty
+        Name: CleanHit_Option_HelmetsProtect
+        Object: 000813:CleanHit.esm
       - MutagenObjectType: ScriptObjectProperty
         Name: CleanHit_Option_StealthOnly
         Object: 000812:CleanHit.esm

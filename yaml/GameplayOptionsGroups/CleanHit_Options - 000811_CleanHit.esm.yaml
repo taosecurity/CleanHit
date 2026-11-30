@@ -8,4 +8,5 @@ Options:
   MutagenObjectType: GameplayOptionsGroupLeaf
   GameplayOptions:
   - 000812:CleanHit.esm
+  - 000813:CleanHit.esm
   - 000810:CleanHit.esm

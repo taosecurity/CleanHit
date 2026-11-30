@@ -2,7 +2,7 @@
 
 This mod makes it possible to get a "clean hit" on a target by aiming at their noggin. There are other mods that provide similar functionality, but I wanted a simpler version that did not interfere with other gameplay.
 
-This is version 1.1.1, made for Starfield 1.16.244. It doesn't need SFSE.
+This is version 1.2.0, made for Starfield 1.16.244. It doesn't need SFSE.
 
 ## What it does
 
@@ -11,10 +11,11 @@ This is version 1.1.1, made for Starfield 1.16.244. It doesn't need SFSE.
 - **What never counts:** your hit on a target the mod hasn't marked hostile never counts, so a surprise noggin shot on a friendly or neutral NPC doesn't take them out. Hostility is checked again on each hit. A target that surrenders, or guards who forgive you after you pay a bounty, are no longer taken out by a noggin shot. EM hits never count, so EM weapons stay non-lethal. Hits from companions and enemies never take anyone out. They can damage a target's noggin, but the takedown waits for your hit. Nothing changes for noggin shots against you.
 - **XP and credit:** the game treats each elimination as your kill. You get the usual kill XP, and quest objectives, bounties and kill counts see it as yours.
 - **Only Unseen Enemies (optional):** this is a second setting, off by default. When it is on, a shot to the noggin takes out an enemy only while that enemy hasn't spotted you. It works for each enemy separately. Once an enemy has spotted you or is fighting you, Clean Hit leaves that enemy alone until the fight is over and it has lost track of you. This is a gameplay feature that encourages stealth. Thanks yazdaann for the request.
+- **Helmets Protect (optional):** this is a third setting, off by default. When it is on, a shot to the noggin doesn't take out an enemy whose spacesuit helmet you can see. A helmet the game hides (in breathable air, for example) doesn't protect, and hats and caps never do. Thanks GeekOnaLeash for the request.
 
 ## What it doesn't do
 
-- It has no menu and no items. Its two settings, Show Debug Messages (PC only) and Only Unseen Enemies, are in Settings > Gameplay Options > Clean Hit, and both are disabled by default.
+- It has no menu and no items. Its three settings, Show Debug Messages (PC only), Only Unseen Enemies and Helmets Protect, are in Settings > Gameplay Options > Clean Hit, and all three are disabled by default.
 - It doesn't change vanilla records. The plugin only adds its own records, so it shouldn't conflict with other mods.
 - It doesn't change factions, quests, companions or crime, and it doesn't change how kill XP works anywhere else.
 
@@ -24,12 +25,13 @@ This is version 1.1.1, made for Starfield 1.16.244. It doesn't need SFSE.
 - **Creatures and robots:** the mod is aimed at human NPCs. Robots are never affected, because their races don't carry the human or creature keyword the mod looks for. It only affects actors whose head condition the game tracks, so some creatures may not be affected either.
 - **Hostility checks:** the mod checks whether each marked target is still hostile to you every 2 seconds and again at each of your hits. If your shot starts a new fight, that shot never counts. Your next hit can.
 - **Only Unseen Enemies:** the mod reads each enemy's detection every 2 seconds, so an enemy that spots you less than about 2 seconds before your shot may still count. A hit that lands within about a second of the enemy noticing you counts as unseen, because the takedown shot itself starts the fight. It isn't proven yet whether the stealth meter's CAUTION stage already counts as seen.
+- **Helmets Protect:** the mod asks the game the same question the game asks before it draws a helmet. A spacesuit helmet counts only while it shows. The game hides helmets in breathable places for NPCs that are set up that way, and mods that hide NPC helmets in breathable areas work the same way. An enemy whose helmet is hidden is not protected. A helmet from another mod counts only if it carries the game's spacesuit helmet keyword, as the game's own helmets do.
 
 ## Install
 
 Download Clean Hit from [Nexus Mods](https://www.nexusmods.com/starfield/mods/18947). The same zip is attached to each release on this repo's [Releases](https://github.com/taosecurity/CleanHit/releases) page.
 
-Install `CleanHit-1.1.1.zip` with Vortex, MO2 or another mod manager. You can also install it by hand. Copy `CleanHit.esm` and `CleanHit - Main.ba2` into your `Data` folder and enable `CleanHit.esm`. It's a small (light) master, so it doesn't use a full plugin slot. Load order doesn't matter.
+Install `CleanHit-1.2.0.zip` with Vortex, MO2 or another mod manager. You can also install it by hand. Copy `CleanHit.esm` and `CleanHit - Main.ba2` into your `Data` folder and enable `CleanHit.esm`. It's a small (light) master, so it doesn't use a full plugin slot. Load order doesn't matter.
 
 To turn it off without uninstalling, use the console with the quest's FormID, not its name. Starfield's console doesn't find a mod's quest by name. The FormID is `FE`, then the plugin's 3-digit slot (Vortex's Plugins tab, "Mod Index" column, for example `FE 01A`), then `800`. For example, `stopquest FE01A800` turns it off and `startquest FE01A800` turns it back on.
 
@@ -44,9 +46,9 @@ Clean Hit has no requirements beyond the base game. It needs only `Starfield.esm
 
 ## Tested game version
 
-It was tested on Starfield 1.16.244 (Steam). Version 1.1.1 passed its own in-game check on 2026-11-28.
+It was tested on Starfield 1.16.244 (Steam). Version 1.1.1 passed its own in-game check on 2026-11-28, and version 1.2.0 passed its own on 2026-11-29. The 1.2.0 check covered takedowns and Helmets Protect, with hidden helmets included. The 1.2.0 timing fixes for Only Unseen Enemies haven't been tested in game yet.
 
-Of the new behavior in 1.1.1, only one case hasn't been tested in game yet. A guard who forgives you after you pay a bounty should no longer be taken out by a noggin shot. If you get the chance, please help test it. Get the guards to turn hostile, pay the bounty when a guard talks to you, wait about 5 seconds, and then land a noggin shot on that guard. Save first, because this gives you a bounty. Let me know in the Nexus comments or in a GitHub issue whether the guard was taken out. If you turn on Show Debug Messages (PC only), the on-screen messages show what Clean Hit decided, which helps a lot.
+Of the behavior added in 1.1.1, only one case hasn't been tested in game yet. A guard who forgives you after you pay a bounty should no longer be taken out by a noggin shot. If you get the chance, please help test it. Get the guards to turn hostile, pay the bounty when a guard talks to you, wait about 5 seconds, and then land a noggin shot on that guard. Save first, because this gives you a bounty. Let me know in the Nexus comments or in a GitHub issue whether the guard was taken out. If you turn on Show Debug Messages (PC only), the on-screen messages show what Clean Hit decided, which helps a lot.
 
 One question is also still open. It isn't proven yet whether the stealth meter's CAUTION stage already counts as seen by Only Unseen Enemies.
 
@@ -65,7 +67,7 @@ The log is `Documents\My Games\Starfield\Logs\Script\Papyrus.0.log`. Files endin
 
 Clean Hit's lines start with `CleanHit:`. Please include these lines if you report a problem. The lines you may see are listed below.
 
-- `CleanHit: 1.1.1 running, debug messages False, only unseen False` is logged when a game starts or loads. It means the mod is running. It ends with the state of the two settings (True or False). With debug messages on, it also shows on screen.
+- `CleanHit: 1.2.0 running, debug messages False, only unseen False, helmets protect False` is logged when a game starts or loads. It means the mod is running. It ends with the state of the three settings (True or False). With debug messages on, it also shows on screen.
 - `CleanHit: scan found <N> nearby, tracking <M>` is logged a couple of seconds later (on screen too with debug messages on). N is how many NPCs and creatures the mod found near you. If N stays 0 in a busy place, the mod isn't finding anyone. Please report it.
 - `CleanHit: started` means the mod has just started in this save.
 - `CleanHit: eliminated <target> with <weapon>` appears for each elimination by the mod's kill spell. The backup kill writes the "kill spell didn't kill" line below instead.
@@ -79,10 +81,17 @@ Clean Hit's lines start with `CleanHit:`. Please include these lines if you repo
 - `CleanHit: <target> has seen you` means a scan found that the enemy detects you or is fighting you. `CleanHit: <target> has seen you (in combat)` means it entered combat with you. Both go to the log only.
 - `CleanHit: <target> calmed down, unseen again` means the enemy no longer detects you and its fight with you has ended, so it counts again. This line goes to the log only.
 - The three lines about seeing you and calming down are written whether or not Only Unseen Enemies is on. They show what the mod saw even with the option off.
+- `CleanHit: player hit <target> with <weapon>: its helmet is on (helmets protect), no takedown` means Helmets Protect is on and that enemy's spacesuit helmet was showing, so this hit didn't count. It also shows on screen with debug messages on.
+- With Helmets Protect on, the `CleanHit: player hit ..., head condition N` line ends with `, no helmet showing`. The enemy wore no spacesuit helmet, or the game was hiding it.
+- With debug messages on, each `CleanHit: tracking ...` line ends with `helmet showing true` or `helmet showing false`.
 
 ### Only Unseen Enemies
 
 Open **Settings > Gameplay Options > Clean Hit** and set **Only Unseen Enemies** to ENABLE (DISABLE by default). With it on, a noggin shot takes out an enemy only while that enemy hasn't spotted you. Sneaking up on a camp still works. Once you have started a fight, the noggin shots don't take out the enemies in it. The setting is saved with your game and takes effect at once.
+
+### Helmets Protect
+
+Open **Settings > Gameplay Options > Clean Hit** and set **Helmets Protect** to ENABLE (DISABLE by default). With it on, a noggin shot doesn't take out an enemy while its spacesuit helmet shows. Body shots and other damage stay vanilla, so you can still take that enemy down the normal way. The setting is saved with your game and takes effect at once. It works together with Only Unseen Enemies: with both on, a takedown needs an enemy that hasn't seen you and shows no helmet.
 
 ### Debug messages
 
@@ -101,7 +110,7 @@ Players don't need this section, because the download already holds the built mo
 The source holds these parts.
 
 - `Scripts/Source/CleanHit/` holds the five Papyrus scripts (`.psc`). They are all Clean Hit's own, and no Bethesda script source is included.
-- `Builder/` is a small C# program that writes `CleanHit.esm` with [Mutagen](https://github.com/Mutagen-Modding/Mutagen) 0.54.4 and [BuildKit](https://github.com/taosecurity/BuildKit) 0.6.2 (from nuget.org). The plugin has no Creation Kit project, because the builder is the source of the plugin. `Builder/ids.lock.json` keeps every FormID where 0.1.11 put it, the same as in 1.0.0, 1.0.1 and 1.0.2. The records for the Only Unseen Enemies option, new in 1.1.1, come after them.
+- `Builder/` is a small C# program that writes `CleanHit.esm` with [Mutagen](https://github.com/Mutagen-Modding/Mutagen) 0.54.4 and [BuildKit](https://github.com/taosecurity/BuildKit) 0.6.2 (from nuget.org). The plugin has no Creation Kit project, because the builder is the source of the plugin. `Builder/ids.lock.json` keeps every FormID where 0.1.11 put it, the same as in 1.0.0, 1.0.1 and 1.0.2. The records for the Only Unseen Enemies option, new in 1.1.1, and the Helmets Protect option, new in 1.2.0, come after them.
 - `yaml/` is a readable copy of the plugin's records, made from the built plugin by [Spriggit](https://github.com/Mutagen-Modding/Spriggit). It is generated, so don't edit it. Change the builder instead. It isn't used by the build.
 - `sfmod.json` is the project file for sf-mod-build, and `build.sh` runs the build.
 
@@ -119,7 +128,7 @@ To build, run this in Git Bash in the repo's folder.
 ./build.sh
 ```
 
-sf-mod-build compiles the scripts with the Creation Kit's Papyrus compiler, without `-release`, so the `Debug.Trace` log lines stay in. It then runs the builder, packs `CleanHit - Main.ba2` (and the Xbox archive in `creations-out/`) and writes `dist/CleanHit-1.1.1.zip`. The environment variables `SF_MOD_BUILD`, `SF_MOD_CHECK` and `STARFIELD_DIR` (listed at the top of `build.sh`) point it at other copies of the tools or the game. The version lives in `sfmod.json`.
+sf-mod-build compiles the scripts with the Creation Kit's Papyrus compiler, without `-release`, so the `Debug.Trace` log lines stay in. It then runs the builder, packs `CleanHit - Main.ba2` (and the Xbox archive in `creations-out/`) and writes `dist/CleanHit-1.2.0.zip`. The environment variables `SF_MOD_BUILD`, `SF_MOD_CHECK` and `STARFIELD_DIR` (listed at the top of `build.sh`) point it at other copies of the tools or the game. The version lives in `sfmod.json`.
 
 Built against the Starfield.esm of Starfield 1.16.244, the plugin comes out byte for byte the same as the released one. A later game update can change the vanilla records the builder copies. The compiled scripts won't match the released `.pex` files byte for byte, because the compiler writes the build time and machine into them, so the BA2 differs too.
 

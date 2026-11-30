@@ -1,0 +1,34 @@
+FormKey: 000813:CleanHit.esm
+EditorID: CleanHit_Option_HelmetsProtect
+FormVersion: 582
+Name:
+  TargetLanguage: English
+  Value: '  Helmets Protect'
+Description:
+  TargetLanguage: English
+  Value: >-
+    When set to ENABLE, a noggin shot doesn't take out an enemy whose spacesuit helmet you can see. A helmet the game hides in breathable air doesn't protect, and hats and caps never do.
+
+
+    <font color="#EDEDED">DISABLE</font>: Default value of this option.
+Data:
+  MutagenObjectType: BoolGameplayOptionData
+  Value1: False
+  Value2: False
+Rewards:
+- Description:
+    TargetLanguage: English
+    Value: ''
+  SettingValue: 0
+  Name:
+    TargetLanguage: English
+    Value: DISABLE
+  RewardValue: 0
+- Description:
+    TargetLanguage: English
+    Value: ''
+  SettingValue: 1
+  Name:
+    TargetLanguage: English
+    Value: ENABLE
+  RewardValue: 0

@@ -17,5 +17,6 @@
   "CleanHit_FinderQuest": "80F",
   "CleanHit_Option_Debug": "810",
   "CleanHit_Options": "811",
-  "CleanHit_Option_StealthOnly": "812"
+  "CleanHit_Option_StealthOnly": "812",
+  "CleanHit_Option_HelmetsProtect": "813"
 }
