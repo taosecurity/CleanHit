@@ -1,6 +1,6 @@
 {
   "plugin": "CleanHit.esm",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "scripts": {
     "source": "Scripts/Source",
     "namespaces": [

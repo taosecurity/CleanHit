@@ -7,7 +7,7 @@ Name:
 Description:
   TargetLanguage: English
   Value: >-
-    When set to ENABLE, a headshot takes out an enemy only while that enemy hasn't spotted you. Once it has seen you or is fighting you, a headshot doesn't take it out until it calms down. Enemies that haven't seen you still count.
+    When set to ENABLE, you have to remain unseen to take advantage of shots to the noggin. An enemy that has spotted you is no longer vulnerable until combat ends and it loses track of you.
 
 
     <font color="#EDEDED">DISABLE</font>: Default value of this option.

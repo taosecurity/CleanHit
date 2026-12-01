@@ -15,9 +15,7 @@ Helmets Protect (Gameplay Option, 1.2.0, off by default): a takedown also needs 
 showing. The test is the game's own condition form ActorShouldShowSpacesuitHelmet (the default object the game uses to
 show helmets), so a helmet the game hides in breathable air or a settlement doesn't protect, and hats never count.
 NPCs are found by a scan every ScanInterval seconds: it restarts CleanHit_FinderQuest, whose Found collection the
-game fills with the closest living, loaded, non-essential humans and creatures (0.1.9). The 0.1.6 cloak missed the
-NPCs close to the player (test 20261030d), and the 0.1.7 FindAllReferencesWithKeyword scan found nobody at all
-(test 20261102c), because the human/creature keywords sit on the races.}
+game fills with the closest living, loaded, non-essential humans and creatures.}
 
 Actor Property PlayerRef Auto Const Mandatory
 ActorValue Property HealthAnimHeadCondition Auto Const Mandatory
@@ -31,8 +29,6 @@ GameplayOption Property CleanHit_Option_HelmetsProtect Auto Const Mandatory
 {Settings > Gameplay Options > Clean Hit > Helmets Protect: ON = no takedown while the target's helmet shows (1.2.0).}
 ConditionForm Property ActorShouldShowSpacesuitHelmet Auto Const Mandatory
 {Vanilla CNDF 0BEA53: a spacesuit helmet and suit are worn and the helmet isn't hidden (breathable air, settlement, forced).}
-Spell Property CleanHit_CloakSpell Auto Const Mandatory
-{The 0.1.6 cloak; removed from the player in saves that still have it.}
 Quest Property CleanHit_FinderQuest Auto Const Mandatory
 {Restarted by every scan; the game fills its Found collection.}
 RefCollectionAlias Property CleanHit_Found Auto Const Mandatory
@@ -77,15 +73,11 @@ Event OnAliasInit()
 EndEvent
 
 Event Actor.OnPlayerLoadGame(Actor akSender)
-	Start() ; also moves saves from 0.1.6 and earlier off the cloak
+	Start()
 EndEvent
 
 Function Start()
 	RegisterForRemoteEvent(PlayerRef, "OnPlayerLoadGame")
-	If PlayerRef.HasSpell(CleanHit_CloakSpell)
-		PlayerRef.RemoveSpell(CleanHit_CloakSpell)
-		Log("removed the old cloak")
-	EndIf
 	; 1.1.0: GetCurrentRealTime starts again at each game launch, so a seen time saved in an earlier session could look
 	; newer than any hit now. Everything marked before this start or load came before any hit after it: time 0.
 	If SeenAt

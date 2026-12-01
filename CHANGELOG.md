@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.1] - 2026-11-30
+
+### What's new
+
+- The plugin is smaller and cleaner. Ten records that nothing used any more are gone. They were an old debug Aid item, an old scanning method from early test builds, an unused global, an unused keyword and an unused form list. Three scripts that only served those records are gone too. Clean Hit now has 10 records and 2 scripts.
+- The plugin's description and the descriptions of the Only Unseen Enemies and Helmets Protect settings use the same plain wording as the mod page.
+- Nothing else changed. A comparison with the tested 1.2.0 plugin and scripts shows only these removals and the new text. The running line now says `CleanHit: 1.2.1 running`.
+- Version 1.2.1 was not tested in game.
+
 ## [1.2.0] - 2026-11-29
 
 ### What's new

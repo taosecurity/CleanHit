@@ -6,9 +6,6 @@ VirtualMachineAdapter:
   - Name: CleanHit:QuestScript
     Properties:
     - MutagenObjectType: ScriptObjectProperty
-      Name: CleanHit_DebugToggle
-      Object: 00080E:CleanHit.esm
-    - MutagenObjectType: ScriptObjectProperty
       Name: CleanHit_Option_Debug
       Object: 000810:CleanHit.esm
     - MutagenObjectType: ScriptObjectProperty
@@ -30,9 +27,6 @@ VirtualMachineAdapter:
       - MutagenObjectType: ScriptObjectProperty
         Name: ActorShouldShowSpacesuitHelmet
         Object: 0BEA53:Starfield.esm
-      - MutagenObjectType: ScriptObjectProperty
-        Name: CleanHit_CloakSpell
-        Object: 000805:CleanHit.esm
       - MutagenObjectType: ScriptObjectProperty
         Name: CleanHit_FinderQuest
         Object: 00080F:CleanHit.esm
@@ -86,8 +80,6 @@ Aliases:
       Flags:
       - Optional
       ALFG: 0
-      Keywords:
-      - 000801:CleanHit.esm
       Spells:
       - 000807:CleanHit.esm
       VoiceTypes: Null

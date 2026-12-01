@@ -9,7 +9,7 @@ ModHeader:
   - Light
   FormVersion: 582
   Author: taosecurity
-  Description: "Clean Hit: a head hit that breaks a hostile NPC's head eliminates it, with normal kill XP."
+  Description: One shot to the noggin eliminates a hostile enemy. You get the usual XP.
   MasterReferences:
   - Master: Starfield.esm
   InteriorCellCount: 0

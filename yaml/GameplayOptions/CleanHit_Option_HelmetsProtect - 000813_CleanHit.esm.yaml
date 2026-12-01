@@ -7,7 +7,7 @@ Name:
 Description:
   TargetLanguage: English
   Value: >-
-    When set to ENABLE, a noggin shot doesn't take out an enemy whose spacesuit helmet you can see. A helmet the game hides in breathable air doesn't protect, and hats and caps never do.
+    When set to ENABLE, NPCs with visible helmets are not vulnerable. A helmet that the game hides in breathable air gives no protection. Hats and caps never protect.
 
 
     <font color="#EDEDED">DISABLE</font>: Default value of this option.
