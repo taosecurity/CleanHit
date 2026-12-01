@@ -10,9 +10,8 @@ The uploaded file is `CleanHit-1.2.1.zip` (SHA-256 9826b68bb72ea727441909c2d3944
 
 ## Full description
 
-> **Note (2026-12-01):** this description is the text as posted. A code review of 1.2.1 found three sentences in it that overstate what the code does (when an enemy becomes and stays vulnerable, and whose hit finishes it). The README and FEATURES in this repo have the corrected wording, and the store pages will be updated with it.
 
-Nexus Mods uses BBCode for the description. The text is in [description.bbcode.txt](description.bbcode.txt), as written for the 1.2.1 update and pasted in the editor's Source mode.
+Nexus Mods uses BBCode for the description. The text is in [description.bbcode.txt](description.bbcode.txt), as posted on 2026-12-01 in the editor's Source mode. That update matched three sentences to the code (when an enemy becomes and stays vulnerable, and whose hit finishes it).
 
 ## Images
 

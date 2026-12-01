@@ -6,15 +6,15 @@ This mod lets you get a "clean hit" on a target by aiming at its noggin.* Other 
 [*][b]Who it affects[/b]
 Clean Hit affects non-essential NPCs and creatures within its range. The mod never affects characters that the game marks as essential. Companions and key story characters are two examples. The Limits section explains the range and the other exceptions.
 [*][b]How it works[/b]
-Clean Hit makes each hostile enemy vulnerable to your noggin hits. One shot to the noggin immediately eliminates a vulnerable enemy. An enemy becomes vulnerable as soon as it is hostile to you. It does not need to notice you first.
+Clean Hit makes each hostile enemy vulnerable to your noggin hits. One shot to the noggin immediately eliminates a vulnerable enemy. An enemy becomes vulnerable when the mod first finds it hostile to you, or when it starts fighting you. It does not need to notice you first. In rare cases, such as an NPC that turns hostile without a fight, your first hit only marks it and your next hit counts.
 [*][b]When an enemy is not vulnerable[/b]
-Friendly and neutral NPCs are never vulnerable. The mod checks each enemy again on every hit. An enemy that surrenders is no longer vulnerable once it stops being hostile. Guards are no longer vulnerable after you pay your bounty. An enemy stays vulnerable while it is still in combat with anyone, even someone other than you. It stops being vulnerable when that combat ends.
+Friendly and neutral NPCs are never vulnerable. The mod checks each enemy again on every hit. An enemy that surrenders is no longer vulnerable once it stops being hostile. Guards are no longer vulnerable after you pay your bounty, once they stop fighting and searching. An enemy stays vulnerable while it is still in combat with anyone, even someone other than you. It stops being vulnerable once that combat is over and it is no longer hostile to you.
 [*][b]Whose hits work[/b]
-Only the shots you take will eliminate a vulnerable enemy. Hits from companions and enemies can weaken a target's noggin. The final noggin hit must still come from you. EM weapons never eliminate an enemy with a noggin hit. They work the same as before. This mod will not make your character vulnerable to shots to their noggin.
+Only the shots you take will eliminate a vulnerable enemy. Hits from companions and enemies can weaken a target's noggin. Once a companion or an enemy has broken a target's noggin, your next hit anywhere on the target eliminates it. EM weapons never eliminate an enemy with a noggin hit. They work the same as before. This mod will not make your character vulnerable to shots to their noggin.
 [*][b]XP and credit[/b]
 You get credit for eliminations as you would in the vanilla game.
 [*][b]Only Unseen Enemies[/b]
-This optional setting is off by default. When on, you have to remain unseen in order to take advantage of shots to the noggin.An enemy that has spotted you is no longer vulnerable. It stays that way until combat ends and it loses track of you. This setting rewards stealth. Many thanks go to yazdaann for this request.
+This optional setting is off by default. When on, you have to remain unseen in order to take advantage of shots to the noggin. An enemy that has spotted you is no longer vulnerable. It stays that way until combat ends and it loses track of you. This setting rewards stealth. Many thanks go to yazdaann for this request.
 [*][b]Helmets Protect[/b]
 This optional setting is off by default. When on, NPCs with visible helmets are not vulnerable. The mod uses the same check that the game uses to decide whether to show a helmet. A helmet that the game hides gives no protection. The game hides helmets in breathable air, for example. Hats and caps never protect. Mods that hide NPC helmets in breathable areas work the same way. Many thanks go to GeekOnaLeash for this request.
 [/list]
