@@ -11,7 +11,7 @@ The uploaded file is `CleanHit-1.2.1.zip` (SHA-256 9826b68bb72ea727441909c2d3944
 ## Full description
 
 
-Nexus Mods uses BBCode for the description. The text is in [description.bbcode.txt](description.bbcode.txt), as posted on 2026-12-01 in the editor's Source mode. That update matched three sentences to the code (when an enemy becomes and stays vulnerable, and whose hit finishes it).
+Nexus Mods uses BBCode for the description. The text is in [description.bbcode.txt](description.bbcode.txt), as posted on 2026-12-01 in the editor's Source mode. That update matched three sentences to the code (when an enemy becomes and stays vulnerable, and whose hit finishes it). A second update the same day colored the section headers Nexus orange, with no change to the words.
 
 ## Images
 
