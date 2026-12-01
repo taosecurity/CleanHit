@@ -26,7 +26,7 @@ This is version 1.2.1, made for Starfield 1.16.244. It does not need SFSE.
 
 - **Range.** NPCs and creatures become targets once they are within 200 m of you. Every 2 seconds, the mod checks the 40 closest ones. It adds any of them that are not targets yet. A target stays a target until it is about 300 m away. A target also stops being a target when it unloads or is eliminated.
 - **Creatures and robots.** The mod is designed for human NPCs. It never affects robots. Robot races lack the human or creature keyword that the mod looks for. The mod only affects actors whose head condition the game tracks. For this reason, some creatures may not be affected.
-- **Hostility checks.** Every 2 seconds the mod checks whether each marked enemy is still hostile, and it checks again at each of your hits. The shot that starts a new fight never eliminates its target. Your next hit can. An enemy that is still searching for you also stays vulnerable until that search ends.
+- **Hostility checks.** Every 2 seconds the mod checks whether each marked enemy is still hostile, and it checks again at each of your hits. A hit on an enemy that the mod has not marked hostile yet only marks it, and your next hit can eliminate it. An enemy that was already hostile when the mod started tracking it can be eliminated by the shot that starts the fight. An enemy that is still searching for you also stays vulnerable until that search ends.
 - **Only Unseen Enemies timing.** The mod reads each enemy's detection every 2 seconds. An enemy that spots you less than about 2 seconds before your shot may still be vulnerable. A single shot that lands within about a second of the enemy noticing you also counts as unseen, because that shot itself starts the fight. A second hit soon after it usually does not. It is not proven yet whether the stealth meter's CAUTION stage already counts as seen.
 - **Helmets Protect details.** A spacesuit helmet protects only while it shows. A helmet from another mod protects only if it carries the game's spacesuit helmet keyword, as the game's own helmets do.
 
@@ -100,7 +100,7 @@ Open **Settings > Gameplay Options > Clean Hit** and set **Helmets Protect** to 
 
 Open **Settings > Gameplay Options > Clean Hit** and set **Show Debug Messages (PC only)** to ENABLE. It is set to DISABLE by default. It takes effect at once, and the setting is saved with your game. On Xbox and PlayStation the mod works the same without any messages. Debug messages and the Papyrus log are PC only.
 
-The console can't do this. The command `cqf CleanHit_Quest SetDebug 1` answers "Item 'CleanHit_Quest' not found", because Starfield's console doesn't find a mod's quest by name.
+There is no console command for this. Use the setting.
 
 While debug messages are on, hits, eliminations, "in combat" lines and scan counts also show on screen. Tracking lines stay in the log, so a crowd doesn't flood the screen. Each `CleanHit: tracking ...` line also shows the actor's race and head condition (current / base).
 

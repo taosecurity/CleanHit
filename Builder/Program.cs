@@ -2,7 +2,7 @@
 //   dotnet run -c Release -- <Starfield Data folder> <output folder> <Scripts\Source folder>
 //
 // Records (all new; no vanilla record is edited):
-//   QUST CleanHit_Quest              start-game enabled; script CleanHit:QuestScript ("running" notice, reads the debug Gameplay Option); two aliases:
+//   QUST CleanHit_Quest              start-game enabled; script CleanHit:QuestScript ("running" notice, reads the three Gameplay Options); two aliases:
 //        Player (forced to the player)
 //        Targets (collection)           -> CleanHit_FragileHeadSpell, script CleanHit:TargetsScript
 //   SPEL CleanHit_FragileHeadSpell   ability on Targets members: head condition max -95, so one head hit breaks it

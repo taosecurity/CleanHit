@@ -15,6 +15,8 @@ One shot to the noggin eliminates a hostile enemy. You get the usual XP. Optiona
 
 ## Full description
 
+> **Note (2026-12-01):** this description is the text as posted. A code review of 1.2.1 found three sentences in it that overstate what the code does (when an enemy becomes and stays vulnerable, and whose hit finishes it). The README and FEATURES in this repo have the corrected wording, and the store pages will be updated with it.
+
 The text is in [description.txt](description.txt), as it reads on the published page. It uses Windows line endings, because the Creation Kit's Description box drops line breaks from text without them.
 
 ## Media
