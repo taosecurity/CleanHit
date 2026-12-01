@@ -1,10 +1,10 @@
 # Clean Hit: notes for AI assistants
 
-1. **Purpose.** Clean Hit is a Starfield mod: a player hit on a non-essential target that the mod has marked hostile, while the target's head is broken, eliminates it with normal kill XP. The README's "What counts" section gives the exact rule. This repo is its source. Players install the built zip from https://www.nexusmods.com/starfield/mods/18947 or this repo's Releases page and don't need to build anything.
+1. **Purpose.** Clean Hit is a Starfield mod: a player hit on a non-essential target that the mod has marked hostile, while the target's head is broken, eliminates it with normal kill XP. The README's "What it does" and "Limits" sections give the rules, and `Scripts/Source/CleanHit/TargetsScript.psc` is the authority. This repo is its source. Players install the built zip from https://www.nexusmods.com/starfield/mods/18947 or this repo's Releases page and don't need to build anything.
 
 2. **Layout.**
-   - `Scripts/Source/CleanHit/*.psc` holds the five Papyrus scripts, which are all Clean Hit's own.
-   - `Builder/` holds a C# program (.NET 9, Mutagen 0.54.4, BuildKit 0.6.2 from nuget.org) that writes `CleanHit.esm`. It is the only source of the plugin. `Builder/ids.lock.json` fixes the FormIDs; never edit or delete it.
+   - `Scripts/Source/CleanHit/*.psc` holds the two Papyrus scripts (QuestScript and TargetsScript), which are all Clean Hit's own.
+   - `Builder/` holds a C# program (.NET 9, Mutagen 0.54.4, BuildKit 0.6.2 from nuget.org) that writes `CleanHit.esm`. It is the only source of the plugin. `Builder/ids.lock.json` fixes the FormIDs. Never delete it or renumber an entry; remove an entry only together with its record.
    - `yaml/` holds Spriggit YAML made from the built plugin. It is generated, so never edit it by hand.
    - `sfmod.json` is the sf-mod-build project file (plugin name, version, script namespace, builder, zip layout).
    - `build.sh` runs the build.

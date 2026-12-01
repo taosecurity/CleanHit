@@ -96,7 +96,7 @@ Function Start()
 		EndWhile
 	EndIf
 	RegisterHits()
-	(GetOwningQuest() as CleanHit:QuestScript).Announce() ; "running" notice + debug toggle item (0.1.8)
+	(GetOwningQuest() as CleanHit:QuestScript).Announce() ; "running" notice
 	ReportNextScan = True
 	CancelTimer(ScanTimerID)
 	StartTimer(ScanInterval, ScanTimerID)

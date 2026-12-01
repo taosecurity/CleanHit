@@ -113,7 +113,7 @@ Players don't need this section, because the download already holds the built mo
 The source holds these parts.
 
 - `Scripts/Source/CleanHit/` holds the two Papyrus scripts (`.psc`). They are all Clean Hit's own, and no Bethesda script source is included.
-- `Builder/` is a small C# program that writes `CleanHit.esm` with [Mutagen](https://github.com/Mutagen-Modding/Mutagen) 0.54.4 and [BuildKit](https://github.com/taosecurity/BuildKit) 0.6.2 (from nuget.org). The plugin has no Creation Kit project, because the builder is the source of the plugin. `Builder/ids.lock.json` keeps every FormID where earlier versions put it. Version 1.2.1 removed ten unused records, and their FormIDs are not reused.
+- `Builder/` is a small C# program that writes `CleanHit.esm` with [Mutagen](https://github.com/Mutagen-Modding/Mutagen) 0.54.4 and [BuildKit](https://github.com/taosecurity/BuildKit) 0.6.2 (from nuget.org). The plugin has no Creation Kit project, because the builder is the source of the plugin. `Builder/ids.lock.json` keeps every FormID where earlier versions put it. Version 1.2.1 removed ten unused records and did not reuse their FormIDs.
 - `yaml/` is a readable copy of the plugin's records, made from the built plugin by [Spriggit](https://github.com/Mutagen-Modding/Spriggit). It is generated, so don't edit it. Change the builder instead. It isn't used by the build.
 - `sfmod.json` is the project file for sf-mod-build, and `build.sh` runs the build.
 

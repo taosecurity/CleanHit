@@ -37,7 +37,7 @@ This mod lets you get a "clean hit" on a target by aiming at its noggin.\* Other
 - **Creatures and robots.** The mod is designed for human NPCs. It never affects robots. Robot races lack the human or creature keyword that the mod looks for. The mod only affects actors whose head condition the game tracks. For this reason, some creatures may not be affected.
 - **Hostility checks.** The mod checks each enemy's hostility every 2 seconds and again at each of your hits. The shot that starts a new fight never eliminates its target. Your next hit can. An enemy that is still searching for you also stays vulnerable until that search ends.
 - **Only Unseen Enemies timing.** The mod reads each enemy's detection every 2 seconds. An enemy that spots you less than about 2 seconds before your shot may still be vulnerable. A single shot that lands within about a second of the enemy noticing you also counts as unseen, because that shot itself starts the fight. A second hit soon after it usually does not. It is not proven yet whether the stealth meter's CAUTION stage already counts as seen.
-- **Helmets Protect details.** A spacesuit helmet protects only while it shows. A helmet from another mod protects only if it carries the game's spacesuit helmet keyword, as the game's own helmets do.
+- **Helmets Protect details.** A spacesuit helmet protects only while it shows. A helmet from another mod protects only if it carries the game's spacesuit helmet keyword, as the game's own helmets do. A noggin hit that a helmet stopped still leaves the noggin weakened. If the helmet stops showing later, or you turn the setting off, your next hit eliminates that enemy.
 
 ### Install
 

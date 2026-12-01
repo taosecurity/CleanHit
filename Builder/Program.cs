@@ -6,7 +6,10 @@
 //        Player (forced to the player)
 //        Targets (collection)           -> CleanHit_FragileHeadSpell, script CleanHit:TargetsScript
 //   SPEL CleanHit_FragileHeadSpell   ability on Targets members: head condition max -95, so one head hit breaks it
+//   MGEF CleanHit_FragileHeadMGEF    the effect of CleanHit_FragileHeadSpell
 //   SPEL CleanHit_KillSpell          cast by the player at a broken-headed target; damage = kill credited to the player
+//   MGEF CleanHit_KillMGEF           the effect of CleanHit_KillSpell
+//   GMOG CleanHit_Options            the Gameplay Options group "Clean Hit" that holds the three options below
 //   GMOP CleanHit_Option_Debug       Gameplay Options > Clean Hit > Show Debug Messages (PC only) (default OFF), in group CleanHit_Options
 //   GMOP CleanHit_Option_StealthOnly Gameplay Options > Clean Hit > Only Unseen Enemies (default OFF), listed first in CleanHit_Options;
 //                                    read by both scripts
